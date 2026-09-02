@@ -4,7 +4,7 @@ import "./globals.css";
 
 /* Set NEXT_PUBLIC_SITE_URL in your host's environment (see .env.example) so
    canonical and Open Graph URLs resolve to the live domain. */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 const description = identity.lead;
 
