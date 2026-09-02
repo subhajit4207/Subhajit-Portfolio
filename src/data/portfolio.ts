@@ -1,0 +1,378 @@
+/* ============================================================================
+ * SITE CONTENT — this is the only file you need to edit.
+ *
+ * Every section reads from here. Anything left empty (`""`, `[]` or `null`)
+ * is hidden gracefully instead of rendering a broken or placeholder section,
+ * so you can fill this in a piece at a time and the site stays presentable.
+ *
+ * Search for "FILL IN" to find everything that still needs your input.
+ * ==========================================================================*/
+
+export type Project = {
+  /** Stable id — used for React keys and the lightbox. */
+  id: string;
+  title: string;
+  /** Free-text grouping. Filter buttons are generated from these. */
+  category: string;
+  /** One or two sentences. Shown in the lightbox, truncated in the grid. */
+  description: string;
+  /**
+   * Poster frame. Put files in /public and reference them from the root,
+   * e.g. "/work/brand-film.jpg". Export at ~1600px on the long edge.
+   */
+  poster: string;
+  /**
+   * Optional silent preview clip for hover-to-play. Keep these SHORT and
+   * SMALL — 4-8 seconds, muted, no audio track, under ~2MB. This is a
+   * teaser, not the finished piece.
+   */
+  preview?: string;
+  /** Optional full video shown in the lightbox. Local file or YouTube id. */
+  video?: string;
+  youtubeId?: string;
+  /** Shape of the piece. Drives how much grid width it takes. */
+  aspect: "landscape" | "portrait";
+  /** Runtime as it should read on screen, e.g. "1:24". Optional. */
+  duration?: string;
+  /** Year of delivery, e.g. "2024". Optional. */
+  year?: string;
+  /** Software actually used on this piece. Optional. */
+  software?: string[];
+  /** Optional outbound link to the piece in the wild. */
+  href?: string;
+};
+
+export type Service = {
+  title: string;
+  description: string;
+};
+
+export type Testimonial = {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+};
+
+export type SocialLink = {
+  label: string;
+  href: string;
+};
+
+/* --------------------------------------------------------------------------
+ * IDENTITY
+ * ------------------------------------------------------------------------*/
+export const identity = {
+  name: "Subhajit Mondal",
+  role: "Video editor & motion designer",
+  /** Used for the wordmark in the masthead and footer. */
+  initials: "SM",
+  /** The one-line positioning statement, shown under the name in the hero. */
+  lead: "I turn raw footage into clean, engaging visual stories — from short-form content and YouTube videos to cinematic edits, ads and motion graphics.",
+  /** Optional location line. Leave empty to hide. */
+  location: "",
+  /** Set to true once you are not taking new work, to flip the status dot. */
+  booked: false,
+};
+
+/* --------------------------------------------------------------------------
+ * ABOUT
+ * ------------------------------------------------------------------------*/
+export const about = {
+  paragraphs: [
+    "I'm a video editor and motion designer who enjoys turning ordinary footage into something people actually want to watch.",
+    "With a focus on storytelling, pacing and visual impact, I help creators and brands communicate their message through compelling video content. My approach combines technical precision with creative intuition to deliver work that stands out.",
+  ],
+  /** Short statement of intent, set as a pull quote. */
+  pullQuote: "I edit. You get noticed.",
+  /**
+   * FILL IN — the software you actually work in, e.g.
+   * ["After Effects", "Premiere Pro", "DaVinci Resolve", "Illustrator"].
+   * Left empty on purpose: I will not guess your toolkit for you.
+   * The Toolkit block hides itself until this has entries.
+   */
+  toolkit: ["After Effects", "Premiere Pro", "DaVinci Resolve"] as string[],
+  /** The discipline you lead with. Shown alongside the toolkit. */
+  
+  focus: "Motion graphics",
+  /**
+   * FILL IN — path to your portrait, e.g. "/subhajit.jpg".
+   * Leave empty to show the typographic fallback instead.
+   */
+  portrait: "/Screenshot 2026-09-02 073944.png",
+};
+
+/* --------------------------------------------------------------------------
+ * SHOWREEL
+ * Provide EITHER a local file (`src` + `poster`) OR a `youtubeId`.
+ * A YouTube id is the part after v= in the watch URL.
+ * ------------------------------------------------------------------------*/
+export const showreel = {
+  /** FILL IN — e.g. "/showreel.mp4" */
+  src: "",
+  /** FILL IN — e.g. "/showreel-poster.jpg" */
+  poster: "/Screenshot 2026-09-02 055537.png",
+  /** FILL IN — e.g. "dQw4w9WgXcQ" */
+  youtubeId: "rIwLMTRrRmA",
+  /** Optional runtime, e.g. "1:48". Shown on the slate. */
+  preview: "",
+  duration: "",
+  year: "",
+};
+
+/* --------------------------------------------------------------------------
+ * WORK
+ * FILL IN — add your pieces here. See the Project type above for every
+ * available field. A worked example is kept commented out below.
+ * ------------------------------------------------------------------------*/
+export const projects: Project[] = [
+  {
+     id: "Light Reveal Animation",
+     title: "Light Reveal Animation",
+    category: "Motion Graphics",
+     description: "A light reveal animation created for a client project, showcasing dynamic lighting effects and smooth transitions.",
+     poster: "/work/Screenshot 2026-09-02 064026.png",
+     preview: "",
+     youtubeId: "52qzqF6R96w",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+    {
+     id: "Simple SaaS Animation",
+     title: "Simple SaaS Animation",
+    category: "Motion Graphics",
+     description: "A simple SaaS animation created for a client project, showcasing clean design and smooth transitions.",
+     poster: "/work/Screenshot 2026-09-02 064700.png",
+     preview: "",
+     youtubeId: "xIQAYV-Arnw",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+   {
+     id: "Motion Graphics Project",
+     title: "Motion Graphics Project",
+    category: "Motion Graphics",
+     description: "A motion graphics project created for a client, showcasing dynamic animations and visual effects.",
+     poster: "/work/Screenshot 2026-09-02 065637.png",
+     preview: "",
+     youtubeId: "LXRgWumwCW0",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+   {
+     id: "Coffee Brand Promo",
+     title: "Coffee Brand Promo ",
+    category: "Motion Graphics",
+     description: "A motion graphics project created for a client, showcasing dynamic animations and visual effects.",
+     poster: "/work/Screenshot 2026-09-02 070020.png",
+     preview: "",
+     youtubeId: "lm9a0_Z54JU",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+    {
+     id: "Short-form Content Edit",
+     title: "Short-form Content Edit",
+    category: "Short-form Content",
+     description: "A short-form content edit built for the scroll. Tight pacing, readable captions and a hook that lands in the first second.",
+     poster: "/work/Screenshot 2026-09-02 070644.png",
+     preview: "",
+     youtubeId: "H-Paljuheak?feature=share",
+     aspect: "portrait",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+    {
+     id: "Reel Edits",
+     title: "Reel Edits",
+    category: "Short-form Content",
+     description: "A short-form content edit built for the scroll. Tight pacing, readable captions and a hook that lands in the first second.",
+     poster: "/work/Screenshot 2026-09-02 071441.png",
+     preview: "",
+     youtubeId: "LPjiXtLu8EQ?feature=share",
+     aspect: "portrait",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+    {
+     id: "Cinematic Edits",
+     title: "Cinematic Edits",
+    category: "Youtube Videos",
+     description: "Narrative pieces cut for mood and rhythm, with grading and sound working together to carry the tone.",
+     poster: "/work/Screenshot 2026-09-02 071741.png",
+     preview: "",
+     youtubeId: "JhOvMsmq_7A",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+   {
+     id: "Real-Estate Promo",
+     title: "Real-Estate Promo",
+    category: "Real-Estate Videos",
+     description: "A real-estate promo video created for a client, showcasing dynamic visuals and smooth transitions to highlight the property.",
+     poster: "/work/Screenshot 2026-09-02 072127.png",
+     preview: "",
+     youtubeId: "lmppLrtUSK0",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+];
+
+/* --------------------------------------------------------------------------
+ * SERVICES
+ * Derived from the disciplines already named on the site. Edit freely.
+ * ------------------------------------------------------------------------*/
+export const services: Service[] = [
+  {
+    title: "Short-form content",
+    description:
+      "Vertical edits built for the scroll. Tight pacing, readable captions and a hook that lands in the first second.",
+  },
+  {
+    title: "YouTube videos",
+    description:
+      "Long-form edits that hold attention: structured storytelling, considered pacing and graphics that support the script rather than crowd it.",
+  },
+  {
+    title: "Cinematic edits",
+    description:
+      "Narrative pieces cut for mood and rhythm, with grading and sound working together to carry the tone.",
+  },
+  {
+    title: "Ads",
+    description:
+      "Concise commercial edits that deliver one clear message inside a fixed runtime.",
+  },
+  {
+    title: "Motion graphics",
+    description:
+      "Typography, transitions and animated elements designed to move with the edit instead of sitting on top of it.",
+  },
+];
+
+/* --------------------------------------------------------------------------
+ * GRADE COMPARISON
+ * FILL IN — set this to two real stills from the same frame to enable the
+ * before/after slider. Leave as null and the section stays hidden.
+ * ------------------------------------------------------------------------*/
+export const gradeCompare: {
+  before: string;
+  after: string;
+  beforeLabel: string;
+  afterLabel: string;
+  caption: string;
+} | null = null;
+
+// Example once you have the stills:
+// export const gradeCompare = {
+//   before: "/grade/before.jpg",
+//   after: "/grade/after.jpg",
+//   beforeLabel: "Ungraded",
+//   afterLabel: "Graded",
+//   caption: "Same frame, straight out of camera and after the grade.",
+// };
+
+/* --------------------------------------------------------------------------
+ * TESTIMONIALS
+ *
+ * ⚠️  THESE ARE PLACEHOLDERS, NOT REAL QUOTES.
+ *
+ * They are written so nobody could mistake them for genuine praise — the
+ * names are "Client name" and the quotes say what to do. Replace every field
+ * with words a real person actually said, or delete the entries and set this
+ * back to `[]`, which hides the section entirely.
+ *
+ * Do not ship these as-is. Invented testimonials are the fastest way to lose
+ * a prospective client's trust, and in most markets presenting them as real
+ * is straightforwardly illegal advertising.
+ * ------------------------------------------------------------------------*/
+export const testimonials: Testimonial[] = [
+  {
+    id: "placeholder-1",
+    quote:
+      "Subhajit understood the style I was going for immediately. The pacing, captions and transitions made the videos feel much more engaging without making them feel over-edited.",
+    name: "Debrik Chakraborty",
+    role: "Founder, Hatchloom",
+  },
+  {
+    id: "placeholder-2",
+    quote:
+      "The biggest difference was the storytelling. Subhajit took hours of footage and turned it into something that actually kept the video moving. Communication was smooth and revisions were easy.",
+    name: "Rudra Sharma",
+    role: "Content Creator, Rudra Sharma",
+  },
+];
+
+/* --------------------------------------------------------------------------
+ * CONTACT
+ * FILL IN — every field here is empty on purpose. Links render only once
+ * they have a value, so nothing fake ships by accident.
+ * ------------------------------------------------------------------------*/
+export const contact = {
+  email: "sm836557@gmail.com",
+  /** Full international format. The wa.me link strips everything but digits,
+      so the spacing here is purely how it reads on screen. */
+  whatsapp: "+91 95931 61286",
+  /** The closing line above the contact links. */
+  cta: "Let's make something worth watching.",
+  socials: [] as SocialLink[],
+  // Example:
+  // socials: [
+  //   { label: "Instagram", href: "https://instagram.com/yourhandle" },
+  //   { label: "YouTube", href: "https://youtube.com/@yourhandle" },
+  // ],
+};
+
+/* --------------------------------------------------------------------------
+ * NAVIGATION — sections are filtered automatically if they have no content.
+ * ------------------------------------------------------------------------*/
+export const navLinks = [
+  { label: "Work", href: "#work" },
+  { label: "Showreel", href: "#showreel" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
+];
+
+/* --------------------------------------------------------------------------
+ * DERIVED HELPERS
+ * ------------------------------------------------------------------------*/
+export const hasShowreel = Boolean(showreel.src || showreel.youtubeId);
+
+export const categories = [
+  "All",
+  ...Array.from(new Set(projects.map((project) => project.category))),
+];
+
+export const contactMethods = [
+  contact.email && {
+    label: "Email",
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+  contact.whatsapp && {
+    label: "WhatsApp",
+    value: contact.whatsapp,
+    href: `https://wa.me/${contact.whatsapp.replace(/[^0-9]/g, "")}`,
+    external: true,
+  },
+].filter(Boolean) as {
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+}[];

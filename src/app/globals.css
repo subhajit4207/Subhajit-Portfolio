@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TOKENS
+   The palette reads as a colour grade: warm practical light
+   (tungsten) over cool, lifted shadows (steel), sitting on a
+   warm auditorium black rather than a blue-tinted near-black.
+   ============================================================ */
+:root {
+  --stage: #100e0c;
+  --stage-deep: #0a0908;
+  --stage-riser: #1a1613;
+  --stage-edge: #2a241f;
+
+  --bone: #ede6da;
+  --bone-dim: #a79e92;
+  --bone-faint: #6b6459;
+
+  --tungsten: #d9a05b;
+  --steel: #6f8794;
+
+  --rail: 1px solid var(--stage-edge);
+  --ease-cut: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --shell: 84rem;
+  --gutter: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 4rem;
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the fixed masthead. */
+    scroll-padding-top: 6rem;
+    background: var(--stage);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--stage);
+    color: var(--bone);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 500;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--tungsten);
+    color: var(--stage);
+  }
+
+  /* High-contrast focus ring, keyboard users only. */
+  :focus-visible {
+    outline: 2px solid var(--tungsten);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--stage-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--stage-edge);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--bone-faint);
+  }
+
+  video,
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   TYPE SCALE
+   One family (Archivo variable) at two widths. Expanded widths
+   are reserved for title-card headlines; normal width carries
+   everything that is actually read.
+   ============================================================ */
+@layer components {
+  .type-title {
+    font-stretch: 118%;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 0.86;
+    font-size: clamp(2.75rem, 10.5vw, 9rem);
+  }
+
+  .type-section {
+    font-stretch: 112%;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 0.92;
+    font-size: clamp(2rem, 5.2vw, 4.25rem);
+  }
+
+  .type-item {
+    font-stretch: 105%;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+  }
+
+  .type-lead {
+    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--bone-dim);
+  }
+
+  .type-body {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--bone-dim);
+  }
+
+  /* Slate: strictly factual technical data — durations, ratios,
+     years. Never used for prose labels or decoration. */
+  .type-slate {
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--steel);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .type-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    color: var(--bone-dim);
+  }
+}
+
+/* ============================================================
+   LAYOUT + SURFACES
+   ============================================================ */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .band {
+    padding-block: clamp(4.5rem, 11vw, 9rem);
+  }
+
+  .rail-top {
+    border-top: var(--rail);
+  }
+
+  /* A recessed video well, never a floating card. */
+  .well {
+    position: relative;
+    overflow: hidden;
+    background: var(--stage-deep);
+    border: var(--rail);
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Auditorium edge falloff. */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      125% 90% at 50% 38%,
+      transparent 42%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+}
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color 250ms var(--ease-cut),
+      color 250ms var(--ease-cut),
+      border-color 250ms var(--ease-cut);
+  }
+
+  .btn-solid {
+    background: var(--bone);
+    color: var(--stage);
+  }
+  .btn-solid:hover {
+    background: var(--tungsten);
+  }
+
+  .btn-line {
+    border-color: var(--stage-edge);
+    color: var(--bone);
+  }
+  .btn-line:hover {
+    border-color: var(--bone-dim);
+    background: rgba(215, 151, 40, 0.918);
+  }
+
+  /* Underline wipes in from the left — an edit transition
+     rather than a colour swap. */
+  .link-wipe {
+    position: relative;
+    color: var(--bone);
+    text-decoration: none;
+  }
+  .link-wipe::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.15em;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms var(--ease-cut);
+  }
+  .link-wipe:hover::after,
+  .link-wipe:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer utilities {
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Non-essential motion is removed, not merely shortened.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

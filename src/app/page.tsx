@@ -1,0 +1,35 @@
+import { AmbientBackground } from "@/components/AmbientBackground";
+import { Masthead } from "@/components/Masthead";
+import { Hero } from "@/components/Hero";
+import { Showreel } from "@/components/Showreel";
+import { Work } from "@/components/Work";
+import { About } from "@/components/About";
+import { Services } from "@/components/Services";
+import { GradeCompare } from "@/components/GradeCompare";
+import { Testimonials } from "@/components/Testimonials";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
+import { TimelineProgress } from "@/components/TimelineProgress";
+import { CursorFollower } from "@/components/CursorFollower";
+
+export default function Home() {
+  return (
+    <>
+      <AmbientBackground />
+      <Masthead />
+      <main id="main" className="relative z-10">
+        <Hero />
+        <Showreel />
+        <Work />
+        <About />
+        <Services />
+        <GradeCompare />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+      <TimelineProgress />
+      <CursorFollower />
+    </>
+  );
+}
