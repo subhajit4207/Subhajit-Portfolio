@@ -72,23 +72,30 @@ export function Work() {
             className="grid grid-cols-1 items-start gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-6"
           >
             <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((project, index) => (
+              {visible.map((project, index) => {
+                /* The lead piece runs full width, but only when it is
+                   landscape — a full-bleed vertical card would tower over
+                   everything below it. */
+                const featured =
+                  index === 0 && project.aspect !== "portrait";
+                return (
                 <motion.div
                   key={project.id}
                   layout
                   exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                  className={cn(index === 0 && "md:col-span-2")}
+                  className={cn(featured && "md:col-span-2")}
                 >
                   <ProjectCard
                     project={project}
                     index={index}
-                    featured={index === 0}
+                    featured={featured}
                     isActive={previewId === project.id}
                     onActivate={setPreviewId}
                     onOpen={setOpenProject}
                   />
                 </motion.div>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </motion.div>
         ) : (

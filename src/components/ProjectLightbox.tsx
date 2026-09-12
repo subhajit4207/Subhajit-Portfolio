@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/data/portfolio";
+import { youtubeId } from "@/lib/utils";
 
 type ProjectLightboxProps = {
   project: Project | null;
@@ -109,11 +110,19 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
               </button>
             </div>
 
-            <div className="well aspect-video w-full">
+            {/* Vertical pieces get a vertical frame — a 16:9 box would
+                pillarbox a Short into a thin strip. */}
+            <div
+              className={
+                project.aspect === "portrait"
+                  ? "well mx-auto aspect-[9/16] h-[70svh] w-auto"
+                  : "well aspect-video w-full"
+              }
+            >
               {project.youtubeId ? (
                 <iframe
                   className="absolute inset-0 h-full w-full"
-                  src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0`}
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId(project.youtubeId)}?autoplay=1&rel=0`}
                   title={project.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen

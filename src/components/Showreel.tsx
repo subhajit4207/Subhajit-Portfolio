@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { hasShowreel, identity, showreel } from "@/data/portfolio";
+import { youtubeId } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 import { PlayGlyph } from "./Hero";
 
@@ -18,7 +19,7 @@ export function Showreel() {
   const poster =
     showreel.poster ||
     (showreel.youtubeId
-      ? `https://i.ytimg.com/vi/${showreel.youtubeId}/maxresdefault.jpg`
+      ? `https://i.ytimg.com/vi/${youtubeId(showreel.youtubeId)}/maxresdefault.jpg`
       : "");
 
   const meta = [showreel.duration, showreel.year].filter(Boolean);
@@ -57,7 +58,7 @@ export function Showreel() {
               showreel.youtubeId ? (
                 <iframe
                   className="absolute inset-0 h-full w-full"
-                  src={`https://www.youtube-nocookie.com/embed/${showreel.youtubeId}?autoplay=1&rel=0`}
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId(showreel.youtubeId)}?autoplay=1&rel=0`}
                   title={`${identity.name} showreel`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen

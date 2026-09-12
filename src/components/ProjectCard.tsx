@@ -78,12 +78,9 @@ export function ProjectCard({
   const aspectClass =
     project.aspect === "portrait" ? "aspect-[4/5]" : "aspect-video";
 
+  /* Width is owned by the grid in Work.tsx — this only handles reveal. */
   return (
-    <Reveal
-      variant="wipe"
-      delay={Math.min(index, 3) * 0.06}
-      className={cn(featured && "md:col-span-2")}
-    >
+    <Reveal variant="wipe" delay={Math.min(index, 3) * 0.06}>
       <article
         className={cn(
           "group",
@@ -101,10 +98,7 @@ export function ProjectCard({
         >
           <div
             ref={frameRef}
-            className={cn(
-              "well w-full",
-              featured ? "aspect-video" : aspectClass,
-            )}
+            className={cn("well w-full", aspectClass)}
           >
             {project.poster ? (
               <Image
