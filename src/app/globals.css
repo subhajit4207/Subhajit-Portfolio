@@ -264,7 +264,7 @@
   }
   .btn-line:hover {
     border-color: var(--bone-dim);
-    background: rgba(215, 151, 40, 0.918);
+    background: rgba(237, 230, 218, 0.04);
   }
 
   /* Underline wipes in from the left — an edit transition
