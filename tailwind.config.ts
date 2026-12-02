@@ -1,66 +1,59 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens for the Subhajit Mondal portfolio.
+ * Design tokens — "Teal & orange grade".
  *
- * The palette is derived from colour grading rather than from a generic
- * dark-UI theme: warm practical light (tungsten) against cool, lifted
- * shadows (steel), sitting on a warm auditorium black (stage).
+ * The classic film colour grade: deep teal shadows (dark, not black),
+ * warm cream ink, tangerine highlights (iris) for actions and accents, and
+ * aqua (ultra) for light and glow. Note: `ink` is the text colour.
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        stage: {
-          DEFAULT: "#100E0C", // page background — warm near-black
-          deep: "#0A0908", // letterbox bars, video wells
-          riser: "#1A1613", // raised surfaces
-          edge: "#2A241F", // hairlines
+        canvas: {
+          DEFAULT: "#0E2A2F", // page — deep teal
+          deep: "#0A1F23", // recessed wells, image backs
+          raised: "#143840", // cards and panels
+          edge: "#235058", // hairlines
         },
-        bone: {
-          DEFAULT: "#EDE6DA", // primary text — warm print white
-          dim: "#A79E92", // secondary text
-          faint: "#6B6459", // tertiary / disabled
+        ink: {
+          DEFAULT: "#F6EFE4", // primary text — warm cream
+          dim: "#A7C1BE", // secondary text
+          faint: "#6C8D8B", // tertiary
         },
-        tungsten: {
-          DEFAULT: "#D9A05B", // the single accent
-          soft: "#E8C08A", // hover / lighter accent
+        iris: {
+          DEFAULT: "#FF8A3D", // tangerine — the accent
+          soft: "#FFBE8E",
         },
-        steel: "#6F8794", // cool grade, technical metadata
+        ultra: "#3FD0C9", // aqua — light and glow
+        warm: "#FFD08A", // golden highlight
       },
       fontFamily: {
-        sans: ["Archivo", "system-ui", "sans-serif"],
-        mono: ["DM Mono", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        shell: "84rem",
-        prose: "38ch",
-        copy: "62ch",
+        shell: "88rem",
+        prose: "40ch",
+        copy: "60ch",
+      },
+      borderRadius: {
+        card: "1.75rem",
+        frame: "2.25rem",
       },
       transitionTimingFunction: {
-        // Editorial easing: fast out of the gate, long settle.
         cut: "cubic-bezier(0.22, 1, 0.36, 1)",
-        wipe: "cubic-bezier(0.65, 0, 0.35, 1)",
       },
       transitionDuration: {
         250: "250ms",
         400: "400ms",
         600: "600ms",
+        1200: "1200ms",
       },
-      keyframes: {
-        drift: {
-          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
-          "50%": { transform: "translate3d(0,-3%,0) scale(1.06)" },
-        },
-        marquee: {
-          from: { transform: "translate3d(0,0,0)" },
-          to: { transform: "translate3d(-50%,0,0)" },
-        },
-      },
-      animation: {
-        drift: "drift 18s ease-in-out infinite",
-        marquee: "marquee 42s linear infinite",
+      boxShadow: {
+        card: "0 1px 0 rgba(255,255,255,0.06) inset, 0 24px 60px -30px rgba(0,0,0,0.55)",
       },
     },
   },

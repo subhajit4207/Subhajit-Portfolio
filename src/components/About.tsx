@@ -2,88 +2,85 @@ import Image from "next/image";
 import { about, identity } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 
+const [firstName] = identity.name.split(" ");
+
+/**
+ * One large card: the portrait in a rounded frame on the left, a friendly
+ * introduction and the toolkit as chips on the right. The hero already
+ * carries the pull quote, so this heading is a plain hello.
+ */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="band rail-top">
-      <div className="shell grid gap-12 md:grid-cols-12 md:gap-x-12">
-        <div className="md:col-span-5">
-          <Reveal variant="wipe">
-            <div className="well aspect-[4/5] w-full">
-              {about.portrait ? (
-                <Image
-                  src={about.portrait}
-                  alt={`Portrait of ${identity.name}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 34rem"
-                  className="object-cover"
-                />
-              ) : (
-                /* Typographic stand-in until a portrait is supplied.
-                   Set `about.portrait` in src/data/portfolio.ts. */
-                <div className="absolute inset-0 grid place-items-center">
-                  <span
-                    aria-hidden
-                    className="text-[7rem] leading-none text-stage-edge"
-                    style={{ fontStretch: "118%", fontWeight: 600 }}
-                  >
-                    {identity.initials}
-                  </span>
-                </div>
-              )}
+    <section id="about" aria-labelledby="about-heading" className="band">
+      <div className="shell">
+        <Reveal variant="fade">
+          <div className="card grid gap-6 p-3 md:grid-cols-12 md:gap-10 md:p-4">
+            <div className="md:col-span-5">
+              <div className="well aspect-[4/5] w-full">
+                {about.portrait ? (
+                  <Image
+                    src={about.portrait}
+                    alt={`Portrait of ${identity.name}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 34rem"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center">
+                    <span aria-hidden className="text-[7rem] font-extrabold leading-none text-canvas-edge">
+                      {identity.initials}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
-          </Reveal>
-        </div>
 
-        <div className="md:col-span-6 md:col-start-7">
-          <Reveal variant="rise">
-            <h2 id="about-heading" className="type-section text-bone">
-              About
-            </h2>
-          </Reveal>
+            <div className="flex flex-col justify-center px-2 pb-4 md:col-span-7 md:px-4 md:py-8">
+              <p className="type-mono mb-4">(about)</p>
+              <h2 id="about-heading" className="type-section text-ink">
+                Hi, I&apos;m {firstName}.
+              </h2>
 
-          <div className="mt-7 space-y-5">
-            {about.paragraphs.map((paragraph, index) => (
-              <Reveal key={index} variant="fade" delay={0.05 * index}>
-                <p className="type-lead max-w-copy">{paragraph}</p>
-              </Reveal>
-            ))}
+              <div className="mt-6 space-y-4 md:mt-8">
+                {about.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="type-lead max-w-copy">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              {about.toolkit.length || about.focus ? (
+                <dl className="mt-8 grid gap-5 sm:grid-cols-2 md:mt-10">
+                  {about.focus ? (
+                    <div>
+                      <dt className="type-mono mb-2">(focus)</dt>
+                      <dd>
+                        <span className="inline-flex rounded-full bg-iris px-3.5 py-1.5 text-sm font-bold text-canvas-deep">
+                          {about.focus}
+                        </span>
+                      </dd>
+                    </div>
+                  ) : null}
+                  {about.toolkit.length ? (
+                    <div>
+                      <dt className="type-mono mb-2">(toolkit)</dt>
+                      <dd className="flex flex-wrap gap-2">
+                        {about.toolkit.map((tool) => (
+                          <span
+                            key={tool}
+                            className="inline-flex rounded-full bg-canvas px-3.5 py-1.5 text-sm font-semibold text-ink"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
+            </div>
           </div>
-
-          {about.pullQuote ? (
-            <Reveal variant="fade" delay={0.1}>
-              <blockquote className="mt-10 border-l border-tungsten pl-6">
-                <p
-                  className="text-[1.375rem] leading-tight text-bone md:text-[1.75rem]"
-                  style={{ fontStretch: "105%", letterSpacing: "-0.02em" }}
-                >
-                  {about.pullQuote}
-                </p>
-              </blockquote>
-            </Reveal>
-          ) : null}
-
-          {about.toolkit.length || about.focus ? (
-            <Reveal variant="fade" delay={0.15}>
-              <dl className="mt-12 space-y-6 border-t border-stage-edge pt-8">
-                {about.focus ? (
-                  <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-                    <dt className="type-label w-28 shrink-0">Focus</dt>
-                    <dd className="text-bone">{about.focus}</dd>
-                  </div>
-                ) : null}
-                {/* Hidden until `about.toolkit` has entries. */}
-                {about.toolkit.length ? (
-                  <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-                    <dt className="type-label w-28 shrink-0">Toolkit</dt>
-                    <dd className="flex-1 text-bone">
-                      {about.toolkit.join(", ")}
-                    </dd>
-                  </div>
-                ) : null}
-              </dl>
-            </Reveal>
-          ) : null}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

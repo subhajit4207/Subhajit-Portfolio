@@ -31,17 +31,27 @@ export function Reveal({
   if (reduced) return <div className={className}>{children}</div>;
 
   if (variant === "rise") {
+    /* The in-view check sits on the unclipped mask, not on the moving
+       child: a child parked below an overflow-hidden parent is clipped out
+       entirely, so an observer on it never fires and the heading never
+       appears. */
     return (
-      <div className={className} style={{ overflow: "hidden" }}>
+      <motion.div
+        className={className}
+        style={{ overflow: "hidden" }}
+        initial="hidden"
+        whileInView="shown"
+        viewport={viewport}
+      >
         <motion.div
-          initial={{ y: "110%" }}
-          whileInView={{ y: "0%" }}
-          viewport={viewport}
-          transition={{ duration: 0.85, delay, ease }}
+          variants={{
+            hidden: { y: "110%" },
+            shown: { y: "0%", transition: { duration: 0.85, delay, ease } },
+          }}
         >
           {children}
         </motion.div>
-      </div>
+      </motion.div>
     );
   }
 

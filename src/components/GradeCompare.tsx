@@ -52,13 +52,13 @@ export function GradeCompare() {
 
             <span
               aria-hidden
-              className="type-slate absolute bottom-4 left-4 text-bone/80"
+              className="type-slate absolute bottom-4 left-4 text-ink/80"
             >
               {gradeCompare.beforeLabel}
             </span>
             <span
               aria-hidden
-              className="type-slate absolute bottom-4 right-4 text-bone/80"
+              className="type-slate absolute bottom-4 right-4 text-ink/80"
             >
               {gradeCompare.afterLabel}
             </span>
@@ -66,13 +66,13 @@ export function GradeCompare() {
             {/* Divider follows the input value. */}
             <span
               aria-hidden
-              className="absolute inset-y-0 w-px bg-bone"
+              className="absolute inset-y-0 w-px bg-ink"
               style={{ left: `${position}%` }}
             >
-              <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-bone/60 bg-stage-deep/60 backdrop-blur-sm">
+              <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink/60 bg-canvas-deep/60 backdrop-blur-sm">
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-4 w-4 fill-none stroke-bone"
+                  className="h-4 w-4 fill-none stroke-ink"
                   strokeWidth={1.5}
                 >
                   <path d="M9.5 8 6 12l3.5 4M14.5 8l3.5 4-3.5 4" />

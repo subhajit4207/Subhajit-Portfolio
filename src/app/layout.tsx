@@ -1,6 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Mono, Manrope } from "next/font/google";
 import { about, identity } from "@/data/portfolio";
 import "./globals.css";
+
+/* Manrope carries everything — ExtraBold for headlines, regular for
+   reading. DM Mono is only for small technical labels. Self-hosted. */
+const sans = Manrope({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = DM_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 /* Set NEXT_PUBLIC_SITE_URL in your host's environment (see .env.example) so
    canonical and Open Graph URLs resolve to the live domain. */
@@ -56,8 +72,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#100e0c",
-  colorScheme: "dark",
+  themeColor: "#ECE9F5",
+  colorScheme: "light",
 };
 
 /* Describes the person behind the site for search engines. Only facts that
@@ -75,22 +91,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${sans.variable} ${mono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        {/* The no-page-custom-font rule targets the Pages Router's
-            _document.js. This link lives in the App Router root layout, so it
-            already applies to every route. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=DM+Mono:wght@400&display=swap"
-        />
         {/* Without JavaScript, reveal animations never run — make sure the
             content is visible anyway. */}
         <noscript>
@@ -110,7 +115,6 @@ export default function RootLayout({
           Skip to the work
         </a>
         {children}
-        <div className="vignette" aria-hidden />
         <div className="grain" aria-hidden />
       </body>
     </html>

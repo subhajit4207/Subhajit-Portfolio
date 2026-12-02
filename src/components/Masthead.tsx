@@ -2,13 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { hasShowreel, identity, navLinks } from "@/data/portfolio";
+import { identity, navLinks } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { Magnetic } from "./Magnetic";
 
-const links = navLinks.filter(
-  (link) => link.href !== "#showreel" || hasShowreel,
-);
+const links = navLinks;
 const sectionIds = links.map((link) => link.href.slice(1));
 
 export function Masthead() {
@@ -120,35 +118,38 @@ export function Masthead() {
   return (
     <>
       <motion.header
-        animate={{ y: hidden && !reduced ? "-110%" : "0%" }}
+        animate={{ y: hidden && !reduced ? "-180%" : "0%" }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-400",
-          scrolled || menuOpen
-            ? "border-b border-stage-edge bg-stage/80 backdrop-blur-md"
-            : "border-b border-transparent",
-        )}
+        className="pointer-events-none fixed inset-x-[var(--frame)] top-[var(--frame)] z-50"
       >
+        {/* Sits inside the hero frame at the top; once scrolled it becomes
+            a floating white pill so it reads over any section. */}
         <nav
           aria-label="Primary"
-          className="shell flex h-[4.5rem] items-center justify-between gap-6"
+          className={cn(
+            "pointer-events-auto mx-auto flex items-center justify-between gap-6 text-ink transition-[max-width,background-color,box-shadow,padding,margin] duration-600 ease-cut",
+            scrolled || menuOpen
+              ? "mt-2 max-w-[52rem] rounded-full bg-canvas-raised/85 px-3 py-2 shadow-[0_16px_40px_-18px_rgba(0,0,0,0.6)] backdrop-blur-xl md:mt-3"
+              : "max-w-none px-4 py-4 md:px-8 md:py-6",
+          )}
         >
           <a
             href="#top"
-            className="group flex items-baseline gap-2.5 text-bone no-underline"
+            className="flex items-center gap-2.5 text-ink no-underline"
+            aria-label={`${identity.name}, back to top`}
           >
             <span
-              className="text-lg font-semibold tracking-tight"
-              style={{ fontStretch: "112%" }}
+              aria-hidden
+              className="grid h-9 w-9 place-items-center rounded-full bg-ink text-[0.8125rem] font-extrabold tracking-tight text-canvas-deep"
             >
               {identity.initials}
             </span>
-            <span className="hidden text-[0.8125rem] text-bone-dim transition-colors duration-250 group-hover:text-bone sm:inline">
+            <span className="hidden text-[0.9375rem] font-bold tracking-tight sm:inline">
               {identity.name}
             </span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-1 md:flex">
             {links.map((link) => {
               const isActive = active === link.href.slice(1);
               return (
@@ -157,20 +158,13 @@ export function Masthead() {
                     href={link.href}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "relative py-1 text-[0.9375rem] no-underline transition-colors duration-250",
+                      "inline-flex min-h-[2.25rem] items-center rounded-full px-3.5 text-sm font-semibold no-underline transition-colors duration-250",
                       isActive
-                        ? "text-bone"
-                        : "text-bone-dim hover:text-bone",
+                        ? "bg-ink text-canvas-deep"
+                        : "text-ink-dim hover:bg-canvas-raised hover:text-ink",
                     )}
                   >
                     {link.label}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-tungsten transition-transform duration-400 ease-cut",
-                        isActive ? "scale-x-100" : "scale-x-0",
-                      )}
-                    />
                   </a>
                 </li>
               );
@@ -179,7 +173,7 @@ export function Masthead() {
 
           <div className="flex items-center gap-3">
             <Magnetic className="hidden md:inline-flex">
-              <a href="#contact" className="btn btn-line !min-h-[2.5rem] !py-2 !text-sm">
+              <a href="#contact" className="btn btn-solid !min-h-[2.5rem] !px-5 !py-2 !text-sm">
                 Start a project
               </a>
             </Magnetic>
@@ -189,7 +183,7 @@ export function Masthead() {
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="-mr-2 flex h-11 w-11 items-center justify-center text-bone md:hidden"
+              className="-mr-2 flex h-11 w-11 items-center justify-center text-ink md:hidden"
             >
               <span className="sr-only">
                 {menuOpen ? "Close menu" : "Open menu"}
@@ -197,13 +191,13 @@ export function Masthead() {
               <span aria-hidden className="relative block h-3 w-6">
                 <span
                   className={cn(
-                    "absolute left-0 block h-px w-6 bg-current transition-transform duration-400 ease-cut",
+                    "absolute left-0 block h-0.5 w-6 bg-current transition-transform duration-400 ease-cut",
                     menuOpen ? "top-1.5 rotate-45" : "top-0",
                   )}
                 />
                 <span
                   className={cn(
-                    "absolute left-0 block h-px w-6 bg-current transition-transform duration-400 ease-cut",
+                    "absolute left-0 block h-0.5 w-6 bg-current transition-transform duration-400 ease-cut",
                     menuOpen ? "top-1.5 -rotate-45" : "top-3",
                   )}
                 />
@@ -223,7 +217,7 @@ export function Masthead() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             ref={menuRef}
-            className="fixed inset-0 z-40 bg-stage/[0.97] backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 bg-canvas text-ink md:hidden"
           >
             <div className="shell flex h-full flex-col justify-between pb-12 pt-28">
               <ul className="flex flex-col gap-1">
@@ -239,14 +233,14 @@ export function Masthead() {
                         delay: 0.04 * index,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="type-item block py-3 text-bone no-underline"
+                      className="type-section block py-1 text-ink no-underline"
                     >
                       {link.label}
                     </motion.a>
                   </li>
                 ))}
               </ul>
-              <p className="type-body">
+              <p className="text-sm font-medium text-ink">
                 {identity.role}
                 {identity.location ? ` — ${identity.location}` : ""}
               </p>

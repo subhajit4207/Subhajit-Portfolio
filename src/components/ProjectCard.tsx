@@ -7,6 +7,7 @@ import type { Project } from "@/data/portfolio";
 import { useFinePointer } from "@/hooks/useFinePointer";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
+import type { Slot } from "./Work";
 
 type ProjectCardProps = {
   project: Project;
@@ -15,8 +16,8 @@ type ProjectCardProps = {
   isActive: boolean;
   onActivate: (id: string | null) => void;
   onOpen: (project: Project) => void;
-  /** The lead piece runs full width. */
-  featured?: boolean;
+  /** How much of a row the card takes — decided by the grid in Work.tsx. */
+  slot: Slot;
 };
 
 export function ProjectCard({
@@ -25,8 +26,10 @@ export function ProjectCard({
   isActive,
   onActivate,
   onOpen,
-  featured = false,
+  slot,
 }: ProjectCardProps) {
+  const featured = slot === "full";
+  const vertical = slot === "portrait";
   const videoRef = useRef<HTMLVideoElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
@@ -75,17 +78,23 @@ export function ProjectCard({
     setPlaying(false);
   }, [isActive, canPreview]);
 
-  const aspectClass =
-    project.aspect === "portrait" ? "aspect-[4/5]" : "aspect-video";
+  /* A vertical piece sits beside a landscape one, so on md+ its frame must
+     match a 16:9 frame in a card twice as wide plus the 2rem gap. Both
+     frames sit inside cards padded 0.625rem a side, so the landscape frame
+     is two of these frames plus 3.25rem wide (2 × 1.25rem padding + 2rem
+     gap − 1.25rem of its own padding... worked out: 200% + 3.25rem).
+     Percentage padding resolves against this frame's width. */
+  const aspectClass = vertical
+    ? "aspect-[4/5] md:aspect-auto md:pt-[calc((200%_+_3.25rem)*9/16)]"
+    : slot === "reel"
+      ? "aspect-[4/5]"
+      : "aspect-video";
 
   /* Width is owned by the grid in Work.tsx — this only handles reveal. */
   return (
-    <Reveal variant="wipe" delay={Math.min(index, 3) * 0.06}>
+    <Reveal variant="fade" delay={Math.min(index, 3) * 0.06}>
       <article
-        className={cn(
-          "group",
-          !featured && index % 2 === 1 && "md:mt-14 lg:mt-20",
-        )}
+        className="card group p-2 transition-[box-shadow,transform] duration-400 ease-cut hover:-translate-y-1 hover:shadow-[0_34px_70px_-34px_rgba(0,0,0,0.6)] md:p-2.5"
       >
         <button
           type="button"
@@ -108,17 +117,21 @@ export function ProjectCard({
                 sizes={
                   featured
                     ? "(max-width: 768px) 100vw, 84rem"
-                    : "(max-width: 768px) 100vw, 42rem"
+                    : vertical || slot === "reel"
+                      ? "(max-width: 768px) 50vw, 28rem"
+                      : "(max-width: 768px) 100vw, 42rem"
                 }
                 priority={featured && index === 0}
+                /* Frames sit slightly down until hovered, then come up to
+                   full exposure — the way a selected shot lights up. */
                 className={cn(
-                  "object-cover transition-[transform,opacity] duration-600 ease-cut",
-                  "motion-safe:group-hover:scale-[1.03]",
+                  "object-cover brightness-[0.78] saturate-[0.9] transition-[transform,opacity,filter] duration-600 ease-cut",
+                  "group-hover:brightness-100 group-hover:saturate-100 motion-safe:group-hover:scale-[1.03]",
                   playing && "opacity-0",
                 )}
               />
             ) : (
-              <div className="absolute inset-0 bg-stage-riser" />
+              <div className="absolute inset-0 bg-canvas-raised" />
             )}
 
             {project.preview ? (
@@ -139,29 +152,20 @@ export function ProjectCard({
               />
             ) : null}
 
-            {/* Grade wash so type stays legible over any frame. */}
-            <div
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-stage-deep/85 to-transparent"
-            />
-
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:p-6">
-              <span className="type-slate text-bone/80">
-                {project.category}
+            {/* The frame stays clean; only a runtime, when there is one,
+                is burned in, like a timecode on a viewer. */}
+            {project.duration ? (
+              <span className="type-slate absolute bottom-3 right-3 bg-canvas-deep/80 px-1.5 py-0.5 text-ink/85 md:bottom-4 md:right-4">
+                {project.duration}
               </span>
-              {project.duration ? (
-                <span className="type-slate text-bone/80">
-                  {project.duration}
-                </span>
-              ) : null}
-            </div>
+            ) : null}
 
             {/* Preview affordance: only where hover previews actually work. */}
             {canPreview ? (
               <span
                 aria-hidden
                 className={cn(
-                  "type-slate absolute right-4 top-4 border border-bone/25 px-2 py-1 text-bone/80 transition-opacity duration-250 md:right-6 md:top-6",
+                  "type-slate absolute right-4 top-4 border border-ink/25 px-2 py-1 text-ink/80 transition-opacity duration-250 md:right-6 md:top-6",
                   playing ? "opacity-0" : "opacity-0 group-hover:opacity-100",
                 )}
               >
@@ -170,20 +174,34 @@ export function ProjectCard({
             ) : null}
           </div>
 
-          <div className="mt-5 flex items-baseline justify-between gap-6 border-t border-stage-edge pt-4">
-            <h3 className="type-item text-bone transition-colors duration-250 group-hover:text-tungsten">
-              {project.title}
-            </h3>
-            {project.year ? (
-              <span className="type-slate shrink-0">{project.year}</span>
+          <div className={cn("px-2 pb-2 pt-4", featured && "md:px-3 md:pt-5")}>
+            <div className="flex items-start justify-between gap-4">
+              <h3
+                className={cn(
+                  "type-item text-ink transition-colors duration-250 group-hover:text-iris",
+                  (vertical || slot === "reel") &&
+                    "max-md:text-[1.0625rem] md:text-[1.25rem]",
+                )}
+              >
+                {project.title}
+              </h3>
+              {project.year ? (
+                <span className="type-mono shrink-0 pt-1">{project.year}</span>
+              ) : null}
+            </div>
+
+            <p className="type-mono mt-2.5 inline-block rounded-full bg-canvas px-2.5 py-1">
+              {project.category.toLowerCase()}
+            </p>
+
+            {/* Only the lead piece carries its description in the grid; every
+                piece shows it in full in the lightbox. */}
+            {featured && project.description ? (
+              <p className="type-body mt-3 max-w-copy line-clamp-2">
+                {project.description}
+              </p>
             ) : null}
           </div>
-
-          {project.description ? (
-            <p className="type-body mt-2 max-w-copy line-clamp-2">
-              {project.description}
-            </p>
-          ) : null}
         </button>
       </article>
     </Reveal>

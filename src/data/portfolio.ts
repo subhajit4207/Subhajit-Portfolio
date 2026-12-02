@@ -103,17 +103,26 @@ export const about = {
 };
 
 /* --------------------------------------------------------------------------
- * SHOWREEL
+ * SHOWREEL — this is the hero. It plays muted behind your name, and the
+ * "Watch the showreel" button plays it with sound.
+ *
  * Provide EITHER a local file (`src` + `poster`) OR a `youtubeId`.
  * A YouTube id is the part after v= in the watch URL.
+ *
+ * `loop` is optional but makes the biggest difference: a 10–20 second,
+ * silent, 1080p MP4 cut from your best shots (no burned-in titles), under
+ * ~6MB, e.g. "/showreel-loop.mp4". When it's set, the hero plays that
+ * instead of a muted YouTube embed — faster, sharper and no YouTube chrome.
  * ------------------------------------------------------------------------*/
 export const showreel = {
+  /** Optional silent background loop for the hero, e.g. "/showreel-loop.mp4" */
+  loop: "",
   /** FILL IN — e.g. "/showreel.mp4" */
   src: "",
   /** FILL IN — e.g. "/showreel-poster.jpg" */
-  poster: "/Screenshot 2026-09-02 055537.png",
+  poster: "/showreel-poster.jpg",
   /** FILL IN — e.g. "dQw4w9WgXcQ" */
-  youtubeId: "rIwLMTRrRmA",
+  youtubeId: "k-_xMqklDBE",
   /** Optional runtime, e.g. "1:48". Shown on the slate. */
   preview: "",
   duration: "",
@@ -127,61 +136,33 @@ export const showreel = {
  * ------------------------------------------------------------------------*/
 export const projects: Project[] = [
   {
-     id: "Light Reveal Animation",
-     title: "Light Reveal Animation",
-    category: "Motion Graphics",
-     description: "A light reveal animation created for a client project, showcasing dynamic lighting effects and smooth transitions.",
-     poster: "/work/Screenshot 2026-09-02 064026.png",
-     preview: "",
-     youtubeId: "52qzqF6R96w",
-     aspect: "landscape",
-     duration: "",
-     year: "",
-    software: ["After Effects", "Premiere Pro"],
-   },
-    {
-     id: "Simple SaaS Animation",
-     title: "Simple SaaS Animation",
-    category: "Motion Graphics",
-     description: "A simple SaaS animation created for a client project, showcasing clean design and smooth transitions.",
-     poster: "/work/Screenshot 2026-09-02 064700.png",
-     preview: "",
-     youtubeId: "xIQAYV-Arnw",
-     aspect: "landscape",
-     duration: "",
-     year: "",
-    software: ["After Effects", "Premiere Pro"],
-   },
-   {
-     id: "Motion Graphics Project",
-     title: "Motion Graphics Project",
-    category: "Motion Graphics",
-     description: "A motion graphics project created for a client, showcasing dynamic animations and visual effects.",
-     poster: "/work/Screenshot 2026-09-02 065637.png",
-     preview: "",
-     youtubeId: "LXRgWumwCW0",
-     aspect: "landscape",
-     duration: "",
-     year: "",
-    software: ["After Effects", "Premiere Pro"],
-   },
-   {
-     id: "Coffee Brand Promo",
-     title: "Coffee Brand Promo",
-    category: "Motion Graphics",
-     description: "A motion graphics project created for a client, showcasing dynamic animations and visual effects.",
-     poster: "/work/Screenshot 2026-09-02 070020.png",
-     preview: "",
-     youtubeId: "lm9a0_Z54JU",
-     aspect: "landscape",
-     duration: "",
-     year: "",
-    software: ["After Effects", "Premiere Pro"],
-   },
-    {
+    id: "Lumonote App Promo",
+    title: "Lumonote App Promo",
+    category: "Ads",
+    description: "A product ad for a meeting-notes app: real interface screens fly in and the story is told through the product itself.",
+    poster: "/work/lumonote-ad-ui.jpg",
+    youtubeId: "gIQed1TNijI",
+    aspect: "landscape",
+    duration: "0:38",
+    year: "2026",
+    software: ["After Effects"],
+  },
+  {
+    id: "Cosmos Concept Ad",
+    title: "Cosmos Concept Ad",
+    category: "Ads",
+    description: "A spec ad for Cosmos, the visual inspiration app: a search for ideas blooms into a web of saved images.",
+    poster: "/work/cosmos-ad.jpg",
+    youtubeId: "00O7b0dYsck",
+    aspect: "portrait",
+    duration: "0:19",
+    year: "2026",
+    software: ["After Effects"],
+  },
+  {
      id: "Short-form Content Edit",
      title: "Short-form Content Edit",
-    category: "Short-form Content",
+    category: "Short-form content",
      description: "A short-form content edit built for the scroll. Tight pacing, readable captions and a hook that lands in the first second.",
      poster: "/work/Screenshot 2026-09-02 070644.png",
      preview: "",
@@ -191,23 +172,62 @@ export const projects: Project[] = [
      year: "",
     software: ["After Effects", "Premiere Pro"],
    },
-    {
-     id: "Reel Edits",
-     title: "Reel Edits",
-    category: "Short-form Content",
-     description: "A short-form content edit built for the scroll. Tight pacing, readable captions and a hook that lands in the first second.",
-     poster: "/work/Screenshot 2026-09-02 071441.png",
+  {
+     id: "Light Reveal Animation",
+     title: "Light Reveal Animation",
+    category: "Motion graphics",
+     description: "A light reveal animation created for a client project, showcasing dynamic lighting effects and smooth transitions.",
+     poster: "/work/Screenshot 2026-09-02 064026.png",
      preview: "",
-     youtubeId: "LPjiXtLu8EQ",
-     aspect: "portrait",
+     youtubeId: "52qzqF6R96w",
+     aspect: "landscape",
      duration: "",
      year: "",
     software: ["After Effects", "Premiere Pro"],
    },
-    {
+  {
+     id: "Simple SaaS Animation",
+     title: "Simple SaaS Animation",
+    category: "Motion graphics",
+     description: "A simple SaaS animation created for a client project, showcasing clean design and smooth transitions.",
+     poster: "/work/Screenshot 2026-09-02 064700.png",
+     preview: "",
+     youtubeId: "xIQAYV-Arnw",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+  {
+     id: "Motion Graphics Project",
+     title: "Motion Graphics Project",
+    category: "Motion graphics",
+     description: "A motion graphics project created for a client, showcasing dynamic animations and visual effects.",
+     poster: "/work/Screenshot 2026-09-02 065637.png",
+     preview: "",
+     youtubeId: "LXRgWumwCW0",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+  {
+     id: "Coffee Brand Promo",
+     title: "Coffee Brand Promo",
+    category: "Motion graphics",
+     description: "A motion graphics project created for a client, showcasing dynamic animations and visual effects.",
+     poster: "/work/Screenshot 2026-09-02 070020.png",
+     preview: "",
+     youtubeId: "lm9a0_Z54JU",
+     aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+  {
      id: "Cinematic Edits",
      title: "Cinematic Edits",
-    category: "Youtube Videos",
+    category: "YouTube videos",
      description: "Narrative pieces cut for mood and rhythm, with grading and sound working together to carry the tone.",
      poster: "/work/Screenshot 2026-09-02 071741.png",
      preview: "",
@@ -217,15 +237,28 @@ export const projects: Project[] = [
      year: "",
     software: ["After Effects", "Premiere Pro"],
    },
-   {
+  {
      id: "Real-Estate Promo",
      title: "Real-Estate Promo",
-    category: "Real-Estate Videos",
+    category: "Real estate",
      description: "A real-estate promo video created for a client, showcasing dynamic visuals and smooth transitions to highlight the property.",
      poster: "/work/Screenshot 2026-09-02 072127.png",
      preview: "",
      youtubeId: "lmppLrtUSK0",
      aspect: "landscape",
+     duration: "",
+     year: "",
+    software: ["After Effects", "Premiere Pro"],
+   },
+  {
+     id: "Reel Edits",
+     title: "Reel Edits",
+    category: "Short-form content",
+     description: "A short-form content edit built for the scroll. Tight pacing, readable captions and a hook that lands in the first second.",
+     poster: "/work/Screenshot 2026-09-02 071441.png",
+     preview: "",
+     youtubeId: "LPjiXtLu8EQ",
+     aspect: "portrait",
      duration: "",
      year: "",
     software: ["After Effects", "Premiere Pro"],
@@ -341,8 +374,8 @@ export const contact = {
  * NAVIGATION — sections are filtered automatically if they have no content.
  * ------------------------------------------------------------------------*/
 export const navLinks = [
-  { label: "Work", href: "#work" },
   { label: "Showreel", href: "#showreel" },
+  { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Contact", href: "#contact" },

@@ -9,6 +9,62 @@ import { ProjectLightbox } from "./ProjectLightbox";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
+/** How much of a row a card takes. */
+export type Slot = "full" | "landscape" | "portrait" | "reel";
+
+/* Phones run a 2-column grid (vertical pieces pair up), md+ a 12-column one:
+   landscape takes half a row, vertical a quarter, so a row is two landscape
+   pieces or one landscape beside two vertical ones. The literal class names
+   keep Tailwind's scanner happy. */
+const slotClass: Record<Slot, string> = {
+  full: "col-span-2 md:col-span-12",
+  landscape: "col-span-2 md:col-span-6",
+  portrait: "col-span-1 md:col-span-3",
+  /* Vertical pieces with no landscape piece to sit beside (a filter showing
+     only reels) run three to a row at their own ratio. */
+  reel: "col-span-1 md:col-span-4",
+};
+
+const SPAN = { landscape: 6, portrait: 3 } as const;
+
+/**
+ * Packs pieces into rows in their given order. The lead piece runs full
+ * width when it is landscape, and a landscape piece left alone at the end
+ * of a row is promoted to full width instead of leaving half a row empty.
+ */
+function planGrid(items: Project[]): Slot[] {
+  if (items.every((item) => item.aspect === "portrait")) {
+    return items.map(() => "reel");
+  }
+
+  const slots: Slot[] = [];
+  let row: number[] = [];
+  let used = 0;
+
+  const closeRow = () => {
+    if (row.length === 1 && slots[row[0]] === "landscape") {
+      slots[row[0]] = "full";
+    }
+    row = [];
+    used = 0;
+  };
+
+  items.forEach((item, index) => {
+    if (index === 0 && item.aspect !== "portrait") {
+      slots.push("full");
+      return;
+    }
+    const slot = item.aspect === "portrait" ? "portrait" : "landscape";
+    if (used + SPAN[slot] > 12) closeRow();
+    slots.push(slot);
+    row.push(index);
+    used += SPAN[slot];
+  });
+  closeRow();
+
+  return slots;
+}
+
 export function Work() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [previewId, setPreviewId] = useState<string | null>(null);
@@ -21,14 +77,20 @@ export function Work() {
         : projects.filter((project) => project.category === activeCategory),
     [activeCategory],
   );
+  const slots = useMemo(() => planGrid(visible), [visible]);
 
   return (
     <section id="work" aria-labelledby="work-heading" className="band rail-top">
       <div className="shell">
         <SectionHeading
           id="work-heading"
-          title="Selected work"
-          intro="A cut of recent pieces. Hover to preview, click to watch in full."
+          label="selected work"
+          title="Edits that do the talking"
+          intro={
+            projects.some((project) => project.preview)
+              ? "A cut of recent pieces. Hover to preview, click to watch in full."
+              : "A cut of recent pieces. Click any of them to watch in full."
+          }
         />
 
         {categories.length > 2 ? (
@@ -36,7 +98,7 @@ export function Work() {
             <div
               role="group"
               aria-label="Filter work by category"
-              className="mb-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-stage-edge pb-5"
+              className="mb-10 flex flex-wrap items-center gap-2"
             >
               {categories.map((category) => {
                 const isActive = category === activeCategory;
@@ -47,18 +109,13 @@ export function Work() {
                     aria-pressed={isActive}
                     onClick={() => setActiveCategory(category)}
                     className={cn(
-                      "relative py-1 text-[0.9375rem] transition-colors duration-250",
-                      isActive ? "text-bone" : "text-bone-dim hover:text-bone",
+                      "min-h-[2.5rem] rounded-full px-4 text-sm font-semibold transition-colors duration-250",
+                      isActive
+                        ? "bg-ink text-canvas-deep"
+                        : "bg-canvas-raised text-ink-dim shadow-card hover:text-ink",
                     )}
                   >
                     {category}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "absolute -bottom-[1.35rem] left-0 h-px w-full origin-left bg-tungsten transition-transform duration-400 ease-cut",
-                        isActive ? "scale-x-100" : "scale-x-0",
-                      )}
-                    />
                   </button>
                 );
               })}
@@ -69,26 +126,22 @@ export function Work() {
         {visible.length ? (
           <motion.div
             layout
-            className="grid grid-cols-1 items-start gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-6"
+            className="grid grid-cols-2 items-start gap-x-3 gap-y-6 md:grid-cols-12 md:gap-x-8 md:gap-y-8"
           >
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((project, index) => {
-                /* The lead piece runs full width, but only when it is
-                   landscape — a full-bleed vertical card would tower over
-                   everything below it. */
-                const featured =
-                  index === 0 && project.aspect !== "portrait";
+                const slot = slots[index];
                 return (
                 <motion.div
                   key={project.id}
                   layout
                   exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                  className={cn(featured && "md:col-span-2")}
+                  className={slotClass[slot]}
                 >
                   <ProjectCard
                     project={project}
                     index={index}
-                    featured={featured}
+                    slot={slot}
                     isActive={previewId === project.id}
                     onActivate={setPreviewId}
                     onOpen={setOpenProject}
@@ -134,7 +187,7 @@ function EmptyWork({ filtered }: { filtered: boolean }) {
         <p className="type-lead max-w-prose">
           Selected pieces are going up here shortly.
         </p>
-        <a href="#contact" className="link-wipe mt-4 inline-block text-bone">
+        <a href="#contact" className="link-wipe mt-4 inline-block text-ink">
           Ask for work that matches your brief
         </a>
       </div>

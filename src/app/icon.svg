@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Subhajit Mondal">
-  <rect width="64" height="64" rx="14" fill="#100E0C"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#2A241F" stroke-width="1.5"/>
-  <path d="M26 20.6a1.6 1.6 0 0 1 2.44-1.36l16.3 11.4a1.6 1.6 0 0 1 0 2.72l-16.3 11.4A1.6 1.6 0 0 1 26 43.4V20.6Z" fill="#EDE6DA"/>
-  <rect x="15" y="19" width="4" height="26" rx="1.4" fill="#D9A05B"/>
+  <rect width="64" height="64" rx="14" fill="#070707"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#262422" stroke-width="1.5"/>
+  <path d="M26 20.6a1.6 1.6 0 0 1 2.44-1.36l16.3 11.4a1.6 1.6 0 0 1 0 2.72l-16.3 11.4A1.6 1.6 0 0 1 26 43.4V20.6Z" fill="#F2EEE6"/>
+  <rect x="15" y="19" width="4" height="26" rx="1.4" fill="#FF3B30"/>
 </svg>

@@ -75,17 +75,17 @@ export function CursorFollower() {
     <div
       ref={ringRef}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[65] flex items-center justify-center rounded-full border border-bone/40 transition-[width,height,background-color,border-color,opacity] duration-300 ease-cut will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[65] flex items-center justify-center rounded-full border border-ink/30 transition-[width,height,background-color,border-color,opacity] duration-300 ease-cut will-change-transform"
       style={{
         width: active ? "4.5rem" : "1.5rem",
         height: active ? "4.5rem" : "1.5rem",
         opacity: visible ? 1 : 0,
-        backgroundColor: active ? "rgba(217,160,91,0.92)" : "transparent",
-        borderColor: active ? "transparent" : "rgba(237,230,218,0.4)",
+        backgroundColor: active ? "rgba(238,234,244,0.95)" : "transparent",
+        borderColor: active ? "transparent" : "rgba(238,234,244,0.4)",
       }}
     >
       {label ? (
-        <span className="type-slate !text-stage whitespace-nowrap">{label}</span>
+        <span className="type-slate !text-canvas-deep whitespace-nowrap">{label}</span>
       ) : null}
     </div>
   );

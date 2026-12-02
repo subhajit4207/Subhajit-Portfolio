@@ -19,11 +19,11 @@ export function TimelineProgress() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-0.5 bg-stage-edge/60"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-0.5 bg-canvas-edge/60"
     >
       <motion.div
         style={{ scaleX, originX: 0 }}
-        className="h-full w-full bg-tungsten"
+        className="h-full w-full bg-ink"
       />
     </div>
   );

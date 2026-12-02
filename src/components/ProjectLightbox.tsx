@@ -78,7 +78,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduced ? 0 : 0.25 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-stage-deep/95 p-4 backdrop-blur-sm md:p-8"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-canvas-deep/95 p-4 backdrop-blur-sm md:p-8"
           onClick={(event) => {
             if (event.target === event.currentTarget) onClose();
           }}
@@ -93,7 +93,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
           >
             <div className="mb-4 flex items-start justify-between gap-6">
               <div>
-                <h2 id="lightbox-title" className="type-item text-bone">
+                <h2 id="lightbox-title" className="type-item text-ink">
                   {project.title}
                 </h2>
                 {meta.length ? (

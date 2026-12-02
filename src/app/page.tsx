@@ -1,4 +1,4 @@
-import { AmbientBackground } from "@/components/AmbientBackground";
+import { GlowBackground } from "@/components/GlowBackground";
 import { Masthead } from "@/components/Masthead";
 import { Hero } from "@/components/Hero";
 import { Showreel } from "@/components/Showreel";
@@ -12,10 +12,12 @@ import { Footer } from "@/components/Footer";
 import { TimelineProgress } from "@/components/TimelineProgress";
 import { CursorFollower } from "@/components/CursorFollower";
 
+/* Hero, then the showreel, the work, about, services, reviews and the
+   contact panel. */
 export default function Home() {
   return (
     <>
-      <AmbientBackground />
+      <GlowBackground />
       <Masthead />
       <main id="main" className="relative z-10">
         <Hero />
