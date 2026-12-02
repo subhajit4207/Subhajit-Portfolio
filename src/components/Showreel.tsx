@@ -22,6 +22,12 @@ export function Showreel() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [playing, setPlaying] = useState(false);
+  /* The poster stays over the muted preview until YouTube's title and logo
+     overlay has faded, so the video can play at its true size, uncropped. */
+  const [previewLive, setPreviewLive] = useState(false);
+  useEffect(() => {
+    if (playing) setPreviewLive(false);
+  }, [playing]);
 
   useEffect(() => {
     const node = cardRef.current;
@@ -77,12 +83,20 @@ export function Showreel() {
                 <iframe
                   title="Showreel preview"
                   tabIndex={-1}
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-[1.2]"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
                   src={`https://www.youtube-nocookie.com/embed/${reelId}?autoplay=1&mute=1&loop=1&playlist=${reelId}&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&fs=0`}
                   allow="autoplay; encrypted-media"
+                  onLoad={() => window.setTimeout(() => setPreviewLive(true), 3500)}
                 />
-              ) : showreel.poster ? (
-                <Image src={showreel.poster} alt="" fill sizes="(max-width: 768px) 100vw, 84rem" className="object-cover" />
+              ) : null}
+              {showreel.poster ? (
+                <Image
+                  src={showreel.poster}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 84rem"
+                  className={`object-cover transition-opacity duration-1200 ${previewLive && !playing ? "opacity-0" : "opacity-100"}`}
+                />
               ) : null}
 
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-canvas-deep/80 via-transparent to-transparent" />
