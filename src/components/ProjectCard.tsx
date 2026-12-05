@@ -38,6 +38,9 @@ export function ProjectCard({
   const reduced = useReducedMotion();
 
   const canPreview = Boolean(project.preview) && finePointer && !reduced;
+  /* Autoplay cards run their clip whenever on screen, on every device. */
+  const autoplay = Boolean(project.preview && project.autoplay) && !reduced;
+  const [inView, setInView] = useState(false);
 
   /* Only attach the clip once the card is close to the viewport. Combined
      with preload="none" this means zero video bytes are fetched until the
@@ -60,12 +63,23 @@ export function ProjectCard({
     return () => observer.disconnect();
   }, [project.preview]);
 
-  /* Playback follows the single active card, so only one clip ever runs. */
+  useEffect(() => {
+    const node = frameRef.current;
+    if (!node || !autoplay) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.25,
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [autoplay]);
+
+  /* Playback follows the single active card, so only one hover clip ever
+     runs; an autoplay card plays while it is on screen. */
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (isActive && canPreview) {
+    if ((autoplay && inView && nearViewport) || (isActive && canPreview)) {
       const attempt = video.play();
       if (attempt) {
         attempt.then(() => setPlaying(true)).catch(() => setPlaying(false));
@@ -74,9 +88,9 @@ export function ProjectCard({
     }
 
     video.pause();
-    video.currentTime = 0;
+    if (!autoplay) video.currentTime = 0;
     setPlaying(false);
-  }, [isActive, canPreview]);
+  }, [isActive, canPreview, autoplay, inView, nearViewport]);
 
   /* A vertical piece sits beside a landscape one, so on md+ its frame must
      match a 16:9 frame in a card twice as wide plus the 2rem gap. Both
@@ -142,7 +156,7 @@ export function ProjectCard({
                 muted
                 loop
                 playsInline
-                preload="none"
+                preload={autoplay ? "auto" : "none"}
                 aria-hidden
                 tabIndex={-1}
                 className={cn(
@@ -161,7 +175,7 @@ export function ProjectCard({
             ) : null}
 
             {/* Preview affordance: only where hover previews actually work. */}
-            {canPreview ? (
+            {canPreview && !autoplay ? (
               <span
                 aria-hidden
                 className={cn(

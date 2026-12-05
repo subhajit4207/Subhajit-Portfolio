@@ -27,6 +27,9 @@ export type Project = {
    * teaser, not the finished piece.
    */
   preview?: string;
+  /** Play the preview clip on its own, muted and looping, whenever the card
+   *  is on screen — instead of only on hover. Needs `preview`. */
+  autoplay?: boolean;
   /** Optional full video shown in the lightbox. Local file or YouTube id. */
   video?: string;
   youtubeId?: string;
@@ -141,6 +144,8 @@ export const projects: Project[] = [
     category: "Ads",
     description: "A product ad for a meeting-notes app: real interface screens fly in and the story is told through the product itself.",
     poster: "/work/lumonote-ad-ui.jpg",
+    preview: "/work/lumonote-preview.mp4",
+    autoplay: true,
     youtubeId: "gIQed1TNijI",
     aspect: "landscape",
     duration: "0:38",
@@ -266,6 +271,54 @@ export const projects: Project[] = [
 ];
 
 /* --------------------------------------------------------------------------
+ * PROCESS
+ * How a project runs, shown as numbered steps after Services. Edit freely.
+ * ------------------------------------------------------------------------*/
+export const processSteps: { title: string; description: string }[] = [
+  {
+    title: "Brief",
+    description:
+      "A short call or chat about your goal, audience, length, references and deadline.",
+  },
+  {
+    title: "Plan",
+    description:
+      "A script, storyboard or shot list and a fixed quote, so there are no surprises later.",
+  },
+  {
+    title: "First cut",
+    description:
+      "I edit the story and pacing, then send you a draft link for feedback.",
+  },
+  {
+    title: "Polish",
+    description:
+      "Motion graphics, colour grade, music and sound design bring it to life.",
+  },
+  {
+    title: "Delivery",
+    description:
+      "Two rounds of revisions, then final exports in every format you need.",
+  },
+];
+
+/* --------------------------------------------------------------------------
+ * BEFORE / AFTER
+ * Two versions of the same clip — raw and finished — played in sync under a
+ * drag slider. The section stays hidden until both files are set.
+ * Keep them the same length and framing, 10-20s, silent-friendly MP4s under
+ * ~8MB each, e.g. "/before-after/raw.mp4" and "/before-after/final.mp4".
+ * ------------------------------------------------------------------------*/
+export const beforeAfter: {
+  before: string;
+  after: string;
+  poster?: string;
+  beforeLabel: string;
+  afterLabel: string;
+  caption: string;
+} | null = null;
+
+/* --------------------------------------------------------------------------
  * SERVICES
  * Derived from the disciplines already named on the site. Edit freely.
  * ------------------------------------------------------------------------*/
@@ -296,28 +349,6 @@ export const services: Service[] = [
       "Typography, transitions and animated elements designed to move with the edit instead of sitting on top of it.",
   },
 ];
-
-/* --------------------------------------------------------------------------
- * GRADE COMPARISON
- * FILL IN — set this to two real stills from the same frame to enable the
- * before/after slider. Leave as null and the section stays hidden.
- * ------------------------------------------------------------------------*/
-export const gradeCompare: {
-  before: string;
-  after: string;
-  beforeLabel: string;
-  afterLabel: string;
-  caption: string;
-} | null = null;
-
-// Example once you have the stills:
-// export const gradeCompare = {
-//   before: "/grade/before.jpg",
-//   after: "/grade/after.jpg",
-//   beforeLabel: "Ungraded",
-//   afterLabel: "Graded",
-//   caption: "Same frame, straight out of camera and after the grade.",
-// };
 
 /* --------------------------------------------------------------------------
  * TESTIMONIALS

@@ -5,15 +5,16 @@ import { Showreel } from "@/components/Showreel";
 import { Work } from "@/components/Work";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
-import { GradeCompare } from "@/components/GradeCompare";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { Process } from "@/components/Process";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { TimelineProgress } from "@/components/TimelineProgress";
 import { CursorFollower } from "@/components/CursorFollower";
 
-/* Hero, then the showreel, the work, about, services, reviews and the
-   contact panel. */
+/* Hero, then the showreel, the work, before/after, about, services, the
+   process, reviews and the contact panel. */
 export default function Home() {
   return (
     <>
@@ -23,9 +24,10 @@ export default function Home() {
         <Hero />
         <Showreel />
         <Work />
+        <BeforeAfter />
         <About />
         <Services />
-        <GradeCompare />
+        <Process />
         <Testimonials />
         <Contact />
       </main>
