@@ -144,7 +144,7 @@ export const projects: Project[] = [
     category: "Ads",
     description: "A product ad for a meeting-notes app: real interface screens fly in and the story is told through the product itself.",
     poster: "/work/lumonote-ad-ui.jpg",
-    preview: "/work/lumonote-preview.mp4",
+    preview: "/work/lumonote-ad-preview.mp4",
     autoplay: true,
     youtubeId: "gIQed1TNijI",
     aspect: "landscape",
