@@ -102,7 +102,7 @@ export const about = {
    * FILL IN — path to your portrait, e.g. "/subhajit.jpg".
    * Leave empty to show the typographic fallback instead.
    */
-  portrait: "/Screenshot 2026-09-02 073944.png",
+  portrait: "/subhajit-portrait.jpg",
 };
 
 /* --------------------------------------------------------------------------
