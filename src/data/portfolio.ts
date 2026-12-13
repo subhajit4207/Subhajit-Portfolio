@@ -310,7 +310,7 @@ export const projects: Project[] = [
    },
   {
     id: "Vireon Vertical Opener",
-    title: "Vireon – Vertical Opener",
+    title: "Vireon Opener",
     category: "Short-form content",
     description: "A vertical cut of the Vireon biotech AI opener, reframed for Reels and Shorts: punchy kinetic type and a lime grade built for the scroll.",
     poster: "/work/vireon-vertical.jpg",

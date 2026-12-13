@@ -10,59 +10,74 @@ import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 /** How much of a row a card takes. */
-export type Slot = "full" | "landscape" | "portrait" | "reel";
+export type Slot = "full" | "landscape" | "portrait" | "reel" | "wide" | "tall";
 
 /* Phones run a 2-column grid (vertical pieces pair up), md+ a 12-column one:
    landscape takes half a row, vertical a quarter, so a row is two landscape
-   pieces or one landscape beside two vertical ones. The literal class names
-   keep Tailwind's scanner happy. */
+   pieces or one landscape beside two vertical ones. A row that can only get
+   one landscape and one vertical piece widens both (8 + 4 columns) so it
+   still fills edge to edge. The literal class names keep Tailwind's scanner
+   happy. */
 const slotClass: Record<Slot, string> = {
   full: "col-span-2 md:col-span-12",
   landscape: "col-span-2 md:col-span-6",
   portrait: "col-span-1 md:col-span-3",
-  /* Vertical pieces with no landscape piece to sit beside (a filter showing
-     only reels) run three to a row at their own ratio. */
+  wide: "col-span-2 md:col-span-8",
+  tall: "col-span-1 md:col-span-4",
+  /* Vertical pieces with no landscape piece to sit beside run three to a
+     row at their own ratio. */
   reel: "col-span-1 md:col-span-4",
 };
 
 const SPAN = { landscape: 6, portrait: 3 } as const;
 
 /**
- * Packs pieces into rows in their given order. The lead piece runs full
- * width when it is landscape, and a landscape piece left alone at the end
- * of a row is promoted to full width instead of leaving half a row empty.
+ * Packs pieces into full rows. Order is kept where it can be; when a row has
+ * room for only a vertical piece, the next vertical piece is pulled forward
+ * to fill it. The lead piece runs full width when it is landscape, a lone
+ * landscape piece is promoted to full width, and a landscape + vertical pair
+ * is widened to 8 + 4 columns so no row is left with a hole.
  */
-function planGrid(items: Project[]): Slot[] {
+function planGrid(items: Project[]): { ordered: Project[]; slots: Slot[] } {
   if (items.every((item) => item.aspect === "portrait")) {
-    return items.map(() => "reel");
+    return { ordered: items, slots: items.map(() => "reel") };
   }
 
+  const queue = [...items];
+  const ordered: Project[] = [];
   const slots: Slot[] = [];
-  let row: number[] = [];
-  let used = 0;
+  const span = (item: Project) => SPAN[item.aspect === "portrait" ? "portrait" : "landscape"];
 
-  const closeRow = () => {
-    if (row.length === 1 && slots[row[0]] === "landscape") {
-      slots[row[0]] = "full";
+  if (queue[0].aspect !== "portrait") {
+    ordered.push(queue.shift()!);
+    slots.push("full");
+  }
+
+  while (queue.length) {
+    const row: Project[] = [];
+    let used = 0;
+    while (queue.length && used < 12) {
+      const index = queue.findIndex((item) => used + span(item) <= 12);
+      if (index === -1) break;
+      const [item] = queue.splice(index, 1);
+      row.push(item);
+      used += span(item);
     }
-    row = [];
-    used = 0;
-  };
 
-  items.forEach((item, index) => {
-    if (index === 0 && item.aspect !== "portrait") {
-      slots.push("full");
-      return;
+    const landscapes = row.filter((item) => item.aspect !== "portrait").length;
+    const portraits = row.length - landscapes;
+    for (const item of row) {
+      const isPortrait = item.aspect === "portrait";
+      let slot: Slot = isPortrait ? "portrait" : "landscape";
+      if (row.length === 1 && !isPortrait) slot = "full";
+      else if (landscapes === 1 && portraits === 1) slot = isPortrait ? "tall" : "wide";
+      else if (landscapes === 0) slot = "reel";
+      ordered.push(item);
+      slots.push(slot);
     }
-    const slot = item.aspect === "portrait" ? "portrait" : "landscape";
-    if (used + SPAN[slot] > 12) closeRow();
-    slots.push(slot);
-    row.push(index);
-    used += SPAN[slot];
-  });
-  closeRow();
+  }
 
-  return slots;
+  return { ordered, slots };
 }
 
 export function Work() {
@@ -77,7 +92,7 @@ export function Work() {
         : projects.filter((project) => project.category === activeCategory),
     [activeCategory],
   );
-  const slots = useMemo(() => planGrid(visible), [visible]);
+  const { ordered, slots } = useMemo(() => planGrid(visible), [visible]);
 
   return (
     <section id="work" aria-labelledby="work-heading" className="band rail-top">
@@ -123,13 +138,13 @@ export function Work() {
           </Reveal>
         ) : null}
 
-        {visible.length ? (
+        {ordered.length ? (
           <motion.div
             layout
-            className="grid grid-cols-2 items-start gap-x-3 gap-y-6 md:grid-cols-12 md:gap-x-8 md:gap-y-8"
+            className="grid grid-flow-row-dense grid-cols-2 items-start gap-x-3 gap-y-6 md:grid-flow-row md:grid-cols-12 md:gap-x-8 md:gap-y-8"
           >
             <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((project, index) => {
+              {ordered.map((project, index) => {
                 const slot = slots[index];
                 return (
                 <motion.div

@@ -29,7 +29,7 @@ export function ProjectCard({
   slot,
 }: ProjectCardProps) {
   const featured = slot === "full";
-  const vertical = slot === "portrait";
+  const vertical = slot === "portrait" || slot === "tall";
   const videoRef = useRef<HTMLVideoElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
@@ -102,7 +102,7 @@ export function ProjectCard({
     ? "aspect-[4/5] md:aspect-auto md:pt-[calc((200%_+_3.25rem)*9/16)]"
     : slot === "reel"
       ? "aspect-[4/5]"
-      : "aspect-video";
+      : "aspect-video"; /* full, landscape and wide */
 
   /* Width is owned by the grid in Work.tsx — this only handles reveal. */
   return (
