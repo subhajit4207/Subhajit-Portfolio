@@ -20,7 +20,7 @@ const mono = DM_Mono({
 
 /* Set NEXT_PUBLIC_SITE_URL in your host's environment (see .env.example) so
    canonical and Open Graph URLs resolve to the live domain. */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://subhajit-portfolio-xi.vercel.app";
 
 const description = identity.lead;
 
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/og.png",
+        url: "/share-card.jpg",
         width: 1200,
         height: 630,
         alt: `${identity.name} — ${identity.role}`,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${identity.name} — ${identity.role}`,
     description,
-    images: ["/og.png"],
+    images: ["/share-card.jpg"],
   },
   robots: {
     index: true,
