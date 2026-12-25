@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { load } from "./loading";
 import { reducedMotion, stage, touch } from "./wall/stage";
 
 /* Which of the silent videos run. None do while the player is open, or for
@@ -6,7 +7,7 @@ import { reducedMotion, stage, touch } from "./wall/stage";
 
 const wanted = new Map<HTMLVideoElement, boolean>();
 
-const apply = (video: HTMLVideoElement) => {
+export const apply = (video: HTMLVideoElement) => {
   if (wanted.get(video) && !stage.paused && !reducedMotion())
     video.play().catch(() => {});
   else video.pause();
@@ -23,6 +24,20 @@ export const hold = (on: boolean) => {
   stage.paused = on;
   if (!on) touch();
   wanted.forEach((_, video) => apply(video));
+};
+
+/** Load a video when it is a screen away. */
+export const early = (video: HTMLVideoElement) => {
+  const near = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      load(video);
+    },
+    { rootMargin: "100% 0px" },
+  );
+  if (!reducedMotion()) near.observe(video);
+  return () => near.disconnect();
 };
 
 /** For a button with a picture in it. "view": the video runs while you can see
@@ -72,19 +87,7 @@ export function useClip(
           )
         : null;
     seen?.observe(el);
-    // Start loading a big one when it is a screen away.
-    const near =
-      always && video && !reducedMotion()
-        ? new IntersectionObserver(
-            ([e]) => {
-              if (!e.isIntersecting) return;
-              video.preload = "auto";
-              near?.disconnect();
-            },
-            { rootMargin: "100% 0px" },
-          )
-        : null;
-    near?.observe(el);
+    const rest = always && video ? early(video) : null;
 
     return () => {
       el.removeEventListener("pointerenter", enter);
@@ -92,7 +95,7 @@ export function useClip(
       el.removeEventListener("focus", focus);
       el.removeEventListener("blur", blur);
       seen?.disconnect();
-      near?.disconnect();
+      rest?.();
       if (stage.over === picture) stage.over = null;
       if (video) wanted.delete(video);
     };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { want } from "./clips";
+import { early, want } from "./clips";
 import { piece } from "./content";
 import { Frame } from "./Frame";
 import { day } from "./wall/days";
@@ -36,6 +36,7 @@ export function RawToFinal({ onWatch }: { onWatch: () => void }) {
         raw.currentTime = final.currentTime;
     };
     final.addEventListener("timeupdate", sync);
+    const rest = [early(raw), early(final)];
 
     // The first time it is well in view, the line moves a little to show that
     // it can.
@@ -66,6 +67,7 @@ export function RawToFinal({ onWatch }: { onWatch: () => void }) {
     return () => {
       stop();
       watch.disconnect();
+      rest.forEach((stop) => stop());
       final.removeEventListener("timeupdate", sync);
     };
   }, []);

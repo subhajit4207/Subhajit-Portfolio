@@ -8,9 +8,10 @@ import {
   identity,
   services,
 } from "@/data/portfolio";
-import { hold, useClip } from "./clips";
+import { apply, hold, useClip } from "./clips";
 import { featured, piece, reel, type Film, type Piece } from "./content";
 import { Frame } from "./Frame";
+import { startLoading } from "./loading";
 import { Process } from "./Process";
 import { RawToFinal } from "./RawToFinal";
 import { Rows } from "./Rows";
@@ -79,6 +80,8 @@ export function Sunlight() {
     document.documentElement.style.overflow = "";
     hold(false);
   };
+
+  useEffect(() => startLoading(page.current!, apply), []);
 
   // Once the plain page is on the screen, bring in the wall behind it.
   useEffect(() => {
