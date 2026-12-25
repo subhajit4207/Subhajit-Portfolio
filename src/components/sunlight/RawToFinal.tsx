@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { early, want } from "./clips";
+import { early, latest, want } from "./clips";
 import { piece } from "./content";
 import { Frame } from "./Frame";
 import { day } from "./wall/days";
@@ -42,7 +42,8 @@ export function RawToFinal({ onWatch }: { onWatch: () => void }) {
     // it can.
     let stop = () => {};
     const watch = new IntersectionObserver(
-      ([e]) => {
+      (steps) => {
+        const e = latest(steps);
         want(raw, e.isIntersecting);
         want(final, e.isIntersecting);
         if (e.intersectionRatio < 0.8 || used.current || reducedMotion())

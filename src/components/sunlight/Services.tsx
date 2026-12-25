@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/data/portfolio";
-import { want } from "./clips";
+import { latest, want } from "./clips";
 import { servicePictures } from "./content";
 import { Frame } from "./Frame";
 import { day } from "./wall/days";
@@ -28,9 +28,10 @@ export function Services() {
   };
 
   useEffect(() => {
-    const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), {
-      threshold: 0.3,
-    });
+    const watch = new IntersectionObserver(
+      (steps) => setSeen(latest(steps).isIntersecting),
+      { threshold: 0.3 },
+    );
     watch.observe(panel.current!);
     return () => watch.disconnect();
   }, []);

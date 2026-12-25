@@ -26,11 +26,16 @@ export const hold = (on: boolean) => {
   wanted.forEach((_, video) => apply(video));
 };
 
+/** On a quick scroll the browser hands over a few steps at once. The last one
+    is how things are now. */
+export const latest = (steps: IntersectionObserverEntry[]) =>
+  steps[steps.length - 1];
+
 /** Load a video when it is a screen away. */
 export const early = (video: HTMLVideoElement) => {
   const near = new IntersectionObserver(
-    ([e]) => {
-      if (!e.isIntersecting) return;
+    (steps) => {
+      if (!steps.some((e) => e.isIntersecting)) return;
       near.disconnect();
       load(video);
     },
@@ -79,7 +84,8 @@ export function useClip(
     const seen =
       always || !matchMedia("(hover: hover)").matches
         ? new IntersectionObserver(
-            ([e]) => {
+            (steps) => {
+              const e = latest(steps);
               if (e.intersectionRatio >= share) want(video, true);
               else if (!e.isIntersecting || !always) want(video, false);
             },
