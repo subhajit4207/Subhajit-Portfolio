@@ -53,15 +53,15 @@
 
   html {
     scroll-padding-top: 5.5rem;
-    background: var(--canvas);
+    background: #8fbcf7;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
     min-height: 100svh;
-    background: var(--canvas);
-    color: var(--ink);
+    background: #8fbcf7;
+    color: #14181f;
     font-family: var(--font-sans), system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
@@ -98,6 +98,21 @@
     display: block;
     max-width: 100%;
   }
+}
+
+/* "Skip to the work", for people who move with the keyboard. */
+.skip {
+  position: absolute;
+  z-index: 80;
+  left: 1rem;
+  top: -10rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  background: #14181f;
+  color: #fff;
+}
+.skip:focus {
+  top: 1rem;
 }
 
 /* ============================================================

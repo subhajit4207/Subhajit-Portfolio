@@ -1,18 +1,11 @@
-import { Hanken_Grotesk } from "next/font/google";
-import { Gallery } from "@/components/gallery/Gallery";
-import s from "@/components/gallery/Gallery.module.css";
+import { Sunlight } from "@/components/sunlight/Sunlight";
+import s from "@/components/sunlight/Sunlight.module.css";
 
-const font = Hanken_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-gallery",
-  display: "swap",
-});
-
-/* The homepage: the "Gallery" look. */
+/* The homepage: the "Sunlight" look. */
 export default function Home() {
   return (
-    <div className={`${font.variable} ${s.shell}`}>
-      <Gallery />
+    <div className={s.shell}>
+      <Sunlight />
     </div>
   );
 }

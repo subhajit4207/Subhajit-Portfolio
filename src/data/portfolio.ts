@@ -70,8 +70,12 @@ export const identity = {
   role: "Video editor & motion designer",
   /** Used for the wordmark in the masthead and footer. */
   initials: "SM",
-  /** The one-line positioning statement, shown under the name in the hero. */
-  lead: "I turn raw footage into clean, engaging visual stories — from short-form content and YouTube videos to cinematic edits, ads and motion graphics.",
+  /** The one-line positioning statement, shown under the big words. */
+  lead: "Launch videos, ads, reels and motion graphics for apps and brands.",
+  /** What Google and chat apps show under the title. Keep it under about 155
+      characters, or the end gets cut off. */
+  summary:
+    "Launch videos, ads, reels and motion graphics for apps and brands, edited by Subhajit Mondal. Watch the showreel and recent work, then get in touch.",
   /** Optional location line. Leave empty to hide. */
   location: "",
   /** Set to true once you are not taking new work, to flip the status dot. */
@@ -336,7 +340,7 @@ export const processSteps: { title: string; description: string }[] = [
   {
     title: "Plan",
     description:
-      "A script, storyboard or shot list and a fixed quote, so there are no surprises later.",
+      "A script, storyboard or shot list for you to approve, so there are no surprises later.",
   },
   {
     title: "First cut",
