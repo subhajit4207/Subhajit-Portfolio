@@ -66,6 +66,14 @@ export const DAYS: Record<string, Day> = {
     sun: [0.6, -0.46, -0.74],
     size: 0.6,
   },
+  unseen: {
+    shade: "#ffc93f",
+    light: "#fffbe6",
+    window: WINDOW.trees,
+    glass: GLASS.ball,
+    sun: [0.6, -0.44, -0.74],
+    size: 0.6,
+  },
   fieldfx: {
     shade: "#a5abf6",
     light: "#faf9ff",

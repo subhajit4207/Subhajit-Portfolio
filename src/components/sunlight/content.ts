@@ -31,6 +31,16 @@ const TALL = 9 / 16;
 
 const pieces: Piece[] = [
   {
+    id: "unseen",
+    title: "Unseen",
+    line: "Motion graphics film, 16 seconds",
+    youtubeId: "DSfOnWYvKlU",
+    ratio: WIDE,
+    tint: "#ffe08a",
+    src: "/sunlight/unseen",
+    clip: true,
+  },
+  {
     id: "fieldfx",
     title: "FieldFX",
     line: "Launch film, 38 seconds",
@@ -215,6 +225,13 @@ export const featured: {
   text: string;
   pieces: Piece[];
 }[] = [
+  {
+    day: "unseen",
+    title: "Unseen",
+    line: piece("unseen").line,
+    text: "A roll of film, one word and a lot of quick cuts. When light gets in, the title changes.",
+    pieces: [piece("unseen")],
+  },
   {
     day: "fieldfx",
     title: "FieldFX",
