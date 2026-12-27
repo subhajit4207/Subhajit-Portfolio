@@ -91,6 +91,16 @@ const pieces: Piece[] = [
     clip: true,
   },
   {
+    id: "travis-bickle",
+    title: "Travis Bickle",
+    line: "Character reel",
+    youtubeId: "uXO1rS9cCKw",
+    ratio: TALL,
+    tint: "#d4c2fe",
+    src: "/gallery/travis-bickle",
+    clip: true,
+  },
+  {
     id: "vireon",
     title: "Vireon",
     line: "Biotech opener",
@@ -258,7 +268,7 @@ export const featured: {
     title: "Reels and Shorts",
     line: "Vertical, 36 to 40 seconds",
     text: "A hook in the first second, and captions you can read with the sound off.",
-    pieces: [piece("blue-tea"), piece("vishnu-crown")],
+    pieces: [piece("blue-tea"), piece("travis-bickle"), piece("vishnu-crown")],
   },
 ];
 

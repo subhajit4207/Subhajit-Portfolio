@@ -143,13 +143,14 @@
 .piece[data-day="unseen"] .about, .piece[data-day="fizzlo"] .about, .piece[data-day="reels"] .about { grid-area: 1/1/2/5; }
 .piece:is([data-day="unseen"], [data-day="fizzlo"]) > [data-spot] { left: 28.5%; top: calc(50% + 6svh); }
 .piece[data-day="lumonote"] > [data-spot] { left: 41%; top: calc(50% - 54svh); }
-.piece[data-day="reels"] .films { grid-column: 6/13; justify-content: flex-end; }
-.piece[data-day="reels"] .big { width: min(50%, 80svh * .5625); }
-.piece[data-day="reels"] .big:first-child { margin-top: 9svh; }
+.piece[data-day="reels"] .films { grid-column: 5/13; justify-content: flex-end; align-items: flex-start; }
+.piece[data-day="reels"] .big { width: min((100% - 2 * var(--gap)) / 3, 72svh * .5625); }
+.piece[data-day="reels"] .big:nth-child(2) { margin-top: 7svh; }
 .piece:is([data-day="unseen"], [data-day="fizzlo"], [data-day="reels"]) .play { left: auto; right: 14px; }
 .piece[data-day="reels"] .about { grid-column: 1/6; }
+.piece[data-day="reels"] .about h3 { max-width: 5em; }
 .piece[data-day="reels"] .about p { max-width: 19em; }
-.piece[data-day="reels"] > [data-spot] { left: 33%; }
+.piece[data-day="reels"] > [data-spot] { left: 13%; top: calc(50% + 17svh); }
 
 /* Headings above something wide */
 .head { padding: 0 var(--gut); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap); }
@@ -293,11 +294,15 @@
   .piece, .piece[data-day] { min-height: 108svh; grid-template-columns: 100%; align-content: center; gap: 24px; }
   .piece[data-day] :is(.films, .about) { grid-area: auto; justify-self: start; }
   .piece[data-day="reels"] { min-height: 122svh; }
-  .piece[data-day="reels"] .films { width: 100%; justify-content: flex-start; }
+  .piece[data-day="reels"] .films { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
   .piece[data-day="reels"] .big { width: calc(50% - var(--gap) / 2); }
-  .piece[data-day="reels"] .big:first-child { margin-top: 0; }
-  .piece[data-day="reels"] .big + .big { margin-top: 44px; }
+  /* The third one stands under the first, with the glass next to it. */
+  .piece[data-day="reels"] .big:nth-child(2) { margin-top: 44px; }
+  .piece[data-day="reels"] .big:nth-child(3) { margin-top: -44px; }
+  .piece[data-day="reels"] .about h3 { max-width: none; }
   .piece[data-day] > [data-spot] { position: static; width: 50%; height: 26svh; margin-top: -10px; justify-self: end; }
+  .piece[data-day="reels"] > .films, .piece[data-day="reels"] > [data-spot] { grid-area: 1/1; }
+  .piece[data-day="reels"] > [data-spot] { align-self: end; margin: 0; }
 
   .services { grid-template-columns: 100%; align-content: center; gap: 30px; min-height: 118svh; }
   .shown { grid-row: 1; }
