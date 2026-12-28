@@ -61,9 +61,19 @@ const pieces: Piece[] = [
     clip: true,
   },
   {
+    id: "owedo",
+    title: "Owedo",
+    line: "Launch film, 27 seconds",
+    youtubeId: "ufpN1zshQBM",
+    ratio: WIDE,
+    tint: "#bde0b2",
+    src: "/sunlight/owedo",
+    clip: true,
+  },
+  {
     id: "lumonote",
     title: "Lumonote",
-    line: "App ad, 38 seconds",
+    line: "App ad",
     youtubeId: "gIQed1TNijI",
     ratio: WIDE,
     tint: "#bde0b2",
@@ -257,11 +267,11 @@ export const featured: {
     pieces: [piece("fizzlo")],
   },
   {
-    day: "lumonote",
-    title: "Lumonote",
-    line: piece("lumonote").line,
-    text: "A meeting-notes app, explained with nothing but its own screens.",
-    pieces: [piece("lumonote")],
+    day: "owedo",
+    title: "Owedo",
+    line: piece("owedo").line,
+    text: "A concept for an app that chases unpaid invoices. The bill goes out in a meadow and gets paid above the clouds.",
+    pieces: [piece("owedo")],
   },
   {
     day: "reels",
@@ -274,7 +284,7 @@ export const featured: {
 
 /** The two rows under "More work". */
 export const rows: Piece[][] = [
-  ["faroa", "mintora", "cosmos", "cutframe", "coffee"].map(piece),
+  ["lumonote", "faroa", "mintora", "cosmos", "cutframe", "coffee"].map(piece),
   ["real-estate", "tumbler", "light-reveal", "cinematic", "saas"].map(piece),
 ];
 

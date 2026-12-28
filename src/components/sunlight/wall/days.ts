@@ -91,7 +91,7 @@ export const DAYS: Record<string, Day> = {
     sun: [0.62, -0.42, -0.74],
     size: 0.64,
   },
-  lumonote: {
+  owedo: {
     shade: "#8ad494",
     light: "#fbffec",
     window: WINDOW.arches,

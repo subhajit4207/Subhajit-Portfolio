@@ -142,7 +142,7 @@
 .piece[data-day="unseen"] .films, .piece[data-day="fizzlo"] .films, .piece[data-day="reels"] .films { grid-area: 1/5/2/13; justify-self: end; }
 .piece[data-day="unseen"] .about, .piece[data-day="fizzlo"] .about, .piece[data-day="reels"] .about { grid-area: 1/1/2/5; }
 .piece:is([data-day="unseen"], [data-day="fizzlo"]) > [data-spot] { left: 28.5%; top: calc(50% + 6svh); }
-.piece[data-day="lumonote"] > [data-spot] { left: 41%; top: calc(50% - 54svh); }
+.piece[data-day="owedo"] > [data-spot] { left: 41%; top: calc(50% - 54svh); }
 .piece[data-day="reels"] .films { grid-column: 5/13; justify-content: flex-end; align-items: flex-start; }
 .piece[data-day="reels"] .big { width: min((100% - 2 * var(--gap)) / 3, 72svh * .5625); }
 .piece[data-day="reels"] .big:nth-child(2) { margin-top: 7svh; }
