@@ -20,16 +20,6 @@ const WIDE = 16 / 9;
 /** The curved row at the top, in order. */
 export const pieces: Piece[] = [
   {
-    id: "fizzlo",
-    title: "Fizzlo",
-    line: "Soda promo",
-    youtubeId: "Yd6JgPB0Trg",
-    glow: "#ff2e74",
-    ratio: WIDE,
-    clip: true,
-    focus: 0.14,
-  },
-  {
     id: "mintora",
     title: "Mintora",
     line: "Logo reveals",
@@ -102,22 +92,6 @@ export const pieces: Piece[] = [
     ratio: WIDE,
     clip: true,
   },
-  {
-    id: "tumbler",
-    title: "Tumbler promo",
-    line: "Motion graphics",
-    youtubeId: "LXRgWumwCW0",
-    glow: "#709cff",
-    ratio: WIDE,
-  },
-  {
-    id: "coffee",
-    title: "Coffee brand promo",
-    line: "Motion graphics",
-    youtubeId: "lm9a0_Z54JU",
-    glow: "#ffab4a",
-    ratio: WIDE,
-  },
 ];
 
 /** Shown in Work only. */
@@ -157,12 +131,11 @@ export const workRows: {
   shape: "bigLeft" | "bigRight" | "level" | "four";
   pieces: Piece[];
 }[] = [
-  { shape: "bigLeft", pieces: pick("fizzlo", "faroa", "mintora") },
+  { shape: "bigLeft", pieces: pick("vireon", "faroa", "mintora") },
   {
     shape: "level",
     pieces: pick("lumonote", "cosmos", "blue-tea", "vishnu-crown"),
   },
-  { shape: "bigRight", pieces: pick("coffee", "tumbler", "vireon") },
   {
     shape: "four",
     pieces: pick("real-estate", "cinematic", "light-reveal", "saas"),
@@ -188,7 +161,7 @@ export const servicePictures: Record<
     at: "62% 50%",
     glow: "#ff8a1f",
   },
-  Ads: { still: "fizzlo", clip: "fizzlo", at: "22% 50%", glow: "#ff2e74" },
+  Ads: { still: "lumonote", clip: "lumonote", at: "50% 50%", glow: "#ff6f52" },
   "Motion graphics": {
     still: "mintora",
     clip: "mintora",

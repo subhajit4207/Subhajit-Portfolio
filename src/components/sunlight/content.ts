@@ -51,16 +51,6 @@ const pieces: Piece[] = [
     clip: true,
   },
   {
-    id: "fizzlo",
-    title: "Fizzlo",
-    line: "Soda promo",
-    youtubeId: "Yd6JgPB0Trg",
-    ratio: WIDE,
-    tint: "#feb6cb",
-    src: "/gallery/fizzlo",
-    clip: true,
-  },
-  {
     id: "owedo",
     title: "Owedo",
     line: "Launch film, 27 seconds",
@@ -201,26 +191,6 @@ const pieces: Piece[] = [
     clip: true,
   },
   {
-    id: "coffee",
-    title: "Coffee brand promo",
-    line: "Motion graphics",
-    youtubeId: "lm9a0_Z54JU",
-    ratio: WIDE,
-    tint: "#e7cfb3",
-    src: "/gallery/coffee",
-    clip: true,
-  },
-  {
-    id: "tumbler",
-    title: "Tumbler promo",
-    line: "Motion graphics",
-    youtubeId: "LXRgWumwCW0",
-    ratio: WIDE,
-    tint: "#d7e29b",
-    src: "/gallery/tumbler",
-    clip: true,
-  },
-  {
     id: "real-estate",
     title: "Real-estate promo",
     line: "Real estate",
@@ -328,8 +298,8 @@ export const featured: {
 
 /** The two rows under "More work". */
 export const rows: Piece[][] = [
-  ["vireon", "lumonote", "faroa", "mintora", "cosmos", "coffee"].map(piece),
-  ["fizzlo", "real-estate", "tumbler", "light-reveal", "cinematic", "saas"].map(piece),
+  ["vireon", "lumonote", "faroa", "mintora", "cosmos"].map(piece),
+  ["real-estate", "light-reveal", "cinematic", "saas"].map(piece),
 ];
 
 /** The videos under each service title in src/data/portfolio.ts. One video can
@@ -338,14 +308,11 @@ export const serviceVideos: Record<string, Piece[]> = {
   "Short-form content": shorts.map(piece),
   "YouTube videos": ["iman", "cinematic"].map(piece),
   "Cinematic edits": ["real-estate", "faroa", "cinematic"].map(piece),
-  Ads: ["owedo", "fieldfx", "fizzlo", "lumonote", "cosmos", "coffee"].map(
-    piece,
-  ),
+  Ads: ["owedo", "fieldfx", "lumonote", "cosmos"].map(piece),
   "Motion graphics": [
     "unseen",
     "vireon",
     "mintora",
-    "tumbler",
     "light-reveal",
     "saas",
   ].map(piece),
