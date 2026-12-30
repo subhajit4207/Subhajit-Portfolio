@@ -53,7 +53,7 @@ function Big({
         sizes={
           sizes ??
           (film.ratio < 1
-            ? "(max-width: 760px) 50vw, 25vw"
+            ? "(max-width: 760px) 50vw, (max-width: 1000px) 25vw, 14vw"
             : "(max-width: 760px) 100vw, 66vw")
         }
       />
@@ -170,7 +170,12 @@ export function Sunlight() {
             >
               <div className={s.films}>
                 {f.pieces.map((p) => (
-                  <Big key={p.id} film={p} onOpen={open} />
+                  <Big
+                    key={p.id}
+                    film={p}
+                    label={p.ratio < 1 ? "Play" : undefined}
+                    onOpen={open}
+                  />
                 ))}
               </div>
               <div className={s.about}>
@@ -186,9 +191,9 @@ export function Sunlight() {
           <Rows onOpen={open} />
         </div>
 
-        <RawToFinal onWatch={() => open(piece("vireon"))} />
+        <RawToFinal onWatch={() => open(piece("iman"))} />
         <Process />
-        <Services />
+        <Services onOpen={open} />
 
         <section
           id="about"

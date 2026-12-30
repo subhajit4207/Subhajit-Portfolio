@@ -3,7 +3,7 @@ import { Frame } from "./Frame";
 import { day } from "./wall/days";
 import s from "./Sunlight.module.css";
 
-/* One real project, Vireon, shown at each step, each in the light of its own
+/* One real project, Owedo, shown at each step, each in the light of its own
    window. The pictures go with the step titles in src/data/portfolio.ts. */
 
 const shot = (name: string, alt: string) => (
@@ -20,11 +20,11 @@ const pictures: Record<string, React.ReactNode> = {
       <dl data-ink>
         <div>
           <dt>Project</dt>
-          <dd>Vireon opener</dd>
+          <dd>Owedo film</dd>
         </div>
         <div>
           <dt>Length</dt>
-          <dd>14 seconds</dd>
+          <dd>27 seconds</dd>
         </div>
         <div>
           <dt>Sizes</dt>
@@ -32,21 +32,24 @@ const pictures: Record<string, React.ReactNode> = {
         </div>
         <div>
           <dt>Feel</dt>
-          <dd>Fast, biotech, lime</dd>
+          <dd>Bright, calm, glass</dd>
         </div>
       </dl>
     </div>
   ),
-  Plan: shot("plan", "Four storyboard sketches"),
-  "First cut": shot("first-cut", "The plain footage, before colour"),
-  Polish: shot("polish", "The same shot in lime green with graphics added"),
+  Plan: shot("owedo-plan", "Frames of the three looks to choose from"),
+  "First cut": shot("owedo-first-cut", "The first version, a white box over a blurred meadow"),
+  Polish: shot(
+    "owedo-polish",
+    "The same moment in the final film, clear glass over a sharp meadow",
+  ),
   Delivery: (
     <div className={s.sizes}>
       {[16 / 9, 9 / 16, 1].map((ratio, i) => (
         <Frame
           key={ratio}
-          still="/gallery/delivery"
-          alt={i ? "" : "The finished opener in three sizes"}
+          still="/gallery/owedo-delivery"
+          alt={i ? "" : "The finished film in three sizes"}
           sizes="(max-width: 760px) 40vw, 12vw"
           style={{ "--ratio": ratio } as React.CSSProperties}
         />
@@ -65,7 +68,7 @@ export function Process() {
       <div className={s.head}>
         <div data-ink>
           <h2 id="process-title">How a project runs</h2>
-          <p>Here is the same Vireon opener at every step.</p>
+          <p>Here is Owedo, my launch film for an invoice app, at every step.</p>
         </div>
         <i data-spot />
       </div>

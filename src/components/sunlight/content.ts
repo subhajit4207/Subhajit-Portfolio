@@ -53,7 +53,7 @@ const pieces: Piece[] = [
   {
     id: "fizzlo",
     title: "Fizzlo",
-    line: "Soda promo, 31 seconds",
+    line: "Soda promo",
     youtubeId: "Yd6JgPB0Trg",
     ratio: WIDE,
     tint: "#feb6cb",
@@ -111,6 +111,56 @@ const pieces: Piece[] = [
     clip: true,
   },
   {
+    id: "mrbeast",
+    title: "MrBeast",
+    line: "Podcast clip",
+    youtubeId: "IbOFUl3PbGo",
+    ratio: TALL,
+    tint: "#d4c2fe",
+    src: "/gallery/mrbeast",
+    clip: true,
+  },
+  {
+    id: "dropshipping",
+    title: "Dropshipping",
+    line: "Poster-style reel",
+    youtubeId: "vUDsDQ4u4G4",
+    ratio: TALL,
+    tint: "#d4c2fe",
+    src: "/gallery/dropshipping",
+    clip: true,
+  },
+  {
+    id: "kiyosaki",
+    title: "This is fake",
+    line: "Podcast clip",
+    youtubeId: "EZTOeJdWtGM",
+    ratio: TALL,
+    tint: "#d4c2fe",
+    src: "/gallery/kiyosaki",
+    clip: true,
+  },
+  {
+    id: "luke",
+    title: "Self-realization",
+    line: "Podcast clip",
+    youtubeId: "6HxdtWJ7Jps",
+    ratio: TALL,
+    tint: "#d4c2fe",
+    src: "/gallery/luke",
+    clip: true,
+  },
+  {
+    id: "iman",
+    title: "Going numb",
+    line: "Podcast edit",
+    youtubeId: "-LFSvGs6xPQ",
+    ratio: WIDE,
+    tint: "#d8ee9a",
+    src: "/gallery/iman",
+    clip: true,
+  },
+  {
     id: "vireon",
     title: "Vireon",
     line: "Biotech opener",
@@ -148,16 +198,6 @@ const pieces: Piece[] = [
     ratio: 1,
     tint: "#f0c1e7",
     src: "/gallery/cosmos",
-    clip: true,
-  },
-  {
-    id: "cutframe",
-    title: "Cutframe",
-    line: "Software promo",
-    youtubeId: "3JvsmL1XaSs",
-    ratio: WIDE,
-    tint: "#c8c6ff",
-    src: "/gallery/cutframe",
     clip: true,
   },
   {
@@ -237,6 +277,17 @@ export const reel: Piece = {
   small: true,
 };
 
+/** All the vertical ones, in the order you see them. */
+const shorts = [
+  "mrbeast",
+  "dropshipping",
+  "blue-tea",
+  "kiyosaki",
+  "luke",
+  "travis-bickle",
+  "vishnu-crown",
+];
+
 /** The big ones. Each has its own daylight, named in wall/days.ts. */
 export const featured: {
   day: string;
@@ -260,13 +311,6 @@ export const featured: {
     pieces: [piece("fieldfx")],
   },
   {
-    day: "fizzlo",
-    title: "Fizzlo",
-    line: piece("fizzlo").line,
-    text: "A concept for a sparkling soda, cut to pours, pops and big blocks of colour.",
-    pieces: [piece("fizzlo")],
-  },
-  {
     day: "owedo",
     title: "Owedo",
     line: piece("owedo").line,
@@ -276,42 +320,33 @@ export const featured: {
   {
     day: "reels",
     title: "Reels and Shorts",
-    line: "Vertical, 36 to 40 seconds",
-    text: "A hook in the first second, and captions you can read with the sound off.",
-    pieces: [piece("blue-tea"), piece("travis-bickle"), piece("vishnu-crown")],
+    line: "Vertical, 11 to 40 seconds",
+    text: "A hook in the first second, and captions you can read with the sound off. The podcast clips are my own practice edits.",
+    pieces: shorts.map(piece),
   },
 ];
 
 /** The two rows under "More work". */
 export const rows: Piece[][] = [
-  ["lumonote", "faroa", "mintora", "cosmos", "cutframe", "coffee"].map(piece),
-  ["real-estate", "tumbler", "light-reveal", "cinematic", "saas"].map(piece),
+  ["vireon", "lumonote", "faroa", "mintora", "cosmos", "coffee"].map(piece),
+  ["fizzlo", "real-estate", "tumbler", "light-reveal", "cinematic", "saas"].map(piece),
 ];
 
-/** What each service title in src/data/portfolio.ts shows. */
-export const servicePictures: Record<
-  string,
-  { still: string; clip: string; at: string }
-> = {
-  "Short-form content": {
-    still: "/sunlight/verticals",
-    clip: "/sunlight/verticals",
-    at: "50 50",
-  },
-  "YouTube videos": {
-    still: "/gallery/tumbler",
-    clip: "/gallery/tumbler",
-    at: "50 50",
-  },
-  "Cinematic edits": {
-    still: "/gallery/faroa-van",
-    clip: "/gallery/faroa",
-    at: "62 50",
-  },
-  Ads: { still: "/gallery/fizzlo", clip: "/gallery/fizzlo", at: "22 50" },
-  "Motion graphics": {
-    still: "/gallery/mintora",
-    clip: "/gallery/mintora",
-    at: "50 50",
-  },
+/** The videos under each service title in src/data/portfolio.ts. One video can
+    be in more than one place. */
+export const serviceVideos: Record<string, Piece[]> = {
+  "Short-form content": shorts.map(piece),
+  "YouTube videos": ["iman", "cinematic"].map(piece),
+  "Cinematic edits": ["real-estate", "faroa", "cinematic"].map(piece),
+  Ads: ["owedo", "fieldfx", "fizzlo", "lumonote", "cosmos", "coffee"].map(
+    piece,
+  ),
+  "Motion graphics": [
+    "unseen",
+    "vireon",
+    "mintora",
+    "tumbler",
+    "light-reveal",
+    "saas",
+  ].map(piece),
 };

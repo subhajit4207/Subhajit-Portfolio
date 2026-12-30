@@ -83,14 +83,6 @@ export const DAYS: Record<string, Day> = {
     size: 0.66,
     at: [0.1, 0],
   },
-  fizzlo: {
-    shade: "#ff86ae",
-    light: "#fff0f2",
-    window: WINDOW.water,
-    glass: GLASS.bubbles,
-    sun: [0.62, -0.42, -0.74],
-    size: 0.64,
-  },
   owedo: {
     shade: "#8ad494",
     light: "#fbffec",

@@ -94,15 +94,6 @@ export const pieces: Piece[] = [
     clip: true,
   },
   {
-    id: "cutframe",
-    title: "Cutframe",
-    line: "Software promo",
-    youtubeId: "3JvsmL1XaSs",
-    glow: "#6a5cff",
-    ratio: WIDE,
-    clip: true,
-  },
-  {
     id: "lumonote",
     title: "Lumonote",
     line: "App promo",
@@ -171,7 +162,7 @@ export const workRows: {
     shape: "level",
     pieces: pick("lumonote", "cosmos", "blue-tea", "vishnu-crown"),
   },
-  { shape: "bigRight", pieces: pick("coffee", "tumbler", "cutframe") },
+  { shape: "bigRight", pieces: pick("coffee", "tumbler", "vireon") },
   {
     shape: "four",
     pieces: pick("real-estate", "cinematic", "light-reveal", "saas"),

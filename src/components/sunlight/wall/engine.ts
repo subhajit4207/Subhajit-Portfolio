@@ -85,8 +85,6 @@ type Picture = {
   fresh: boolean;
   /** How far it has opened from its middle line. */
   open: number;
-  /** For the services: the last one picked lies on top. */
-  z: number;
   up: Spring;
 };
 
@@ -94,8 +92,6 @@ type Ink = {
   el: HTMLElement;
   t: WebGLTexture | null;
   old: boolean;
-  role: string;
-  service: number;
 };
 
 const linear = (hex: string): V3 =>
@@ -273,7 +269,6 @@ export function startWall(
         h: 9,
         fresh: false,
         open: 0,
-        z: 0,
         up: new Spring(0, 2.4, 0.7),
       };
       const v = o.video;
@@ -291,8 +286,6 @@ export function startWall(
       el,
       t: null,
       old: false,
-      role: el.dataset.ink ?? "",
-      service: Number(el.dataset.service ?? -1),
     }));
     const compare = page.querySelector<HTMLElement>("[data-compare]");
     const looks = services.map((name) => {
@@ -433,13 +426,11 @@ export function startWall(
     const turnX = new Spring(0, 0.9, 0.55);
     const turnY = new Spring(0, 0.9, 0.55);
     let service = -1;
-    let picks = 0;
     const shape = {
       from: looks[stage.service].glass,
       to: looks[stage.service].glass,
       p: 1,
     };
-    const lit: number[] = looks.map((_, i) => (i === stage.service ? 1 : 0));
     const wallNow = {
       shade: looks[stage.service].shade,
       light: looks[stage.service].light,
@@ -556,13 +547,11 @@ export function startWall(
 
       // ---- the services change the wall and the glass
       if (stage.service !== service) {
-        const opened = service < 0 || still ? 1 : 0;
+        const opened = service < 0 || still;
         service = stage.service;
-        picks++;
+        let n = 0;
         pictures.forEach((o) => {
-          if (o.service !== service) return;
-          o.z = picks;
-          o.open = opened;
+          if (o.service === service) o.open = opened ? 1 : -0.12 * n++;
         });
       }
       const look = looks[service];
@@ -577,10 +566,6 @@ export function startWall(
       const soon = still ? 1 : 1 - Math.exp(-4.5 * dt);
       wallNow.shade = mix(wallNow.shade, look.shade, soon);
       wallNow.light = mix(wallNow.light, look.light, soon);
-      lit.forEach((v, i) => {
-        const goal = i === service ? 1 : 0;
-        lit[i] = still ? goal : v + (goal - v) * (1 - Math.exp(-9 * dt));
-      });
       const wallOf = (s: Section) => (s.name === "services" ? wallNow : s);
       const glassOf = (s: Section) =>
         s.name === "services" ? shape.to : s.day.glass;
@@ -774,11 +759,6 @@ export function startWall(
 
       // ---- 4 pictures
       let loads = now === first ? 9 : 2; // new pictures this frame
-      // Services below one that is fully open cannot be seen.
-      const top = pictures.reduce(
-        (z, o) => (o.kind === "service" && o.open >= 1 ? Math.max(z, o.z) : z),
-        1,
-      );
       const shown: {
         o: Picture;
         q: [number, number, number, number];
@@ -788,6 +768,8 @@ export function startWall(
       }[] = [];
       pictures.forEach((o) => {
         const r = o.el.getBoundingClientRect();
+        // Under a service that is not picked.
+        if (!r.width) return;
         const far = r.top > H * 2.2 || r.bottom < -H * 1.2;
         if (far) {
           if (o.t && (r.top > H * 5 || r.bottom < -H * 4)) {
@@ -806,7 +788,7 @@ export function startWall(
         }
         const gone_ =
           r.bottom < -80 || r.top > H + 80 || r.right < -80 || r.left > W + 80;
-        if (gone_ || !r.width) return;
+        if (gone_) return;
         const v = o.video;
         if (
           v &&
@@ -822,11 +804,10 @@ export function startWall(
         let clip: [number, number, number, number] = [-1, -1, 2, 2];
         let cast = true;
         if (o.kind === "service") {
-          if (o.z < top) return;
-          o.open = Math.min(1, o.open + dt / 0.75);
+          // One after the other, once the picture is there.
+          if (o.t) o.open = Math.min(1, o.open + dt / 0.6);
           const e = ease(o.open) / 2;
           if (e < 0.499) clip = [-1, 0.5 - e, 2, 0.5 + e];
-          cast = o.z === top;
         } else if (o.kind === "raw") {
           clip = [-1, -1, stage.split / 100, 2];
           cast = false;
@@ -856,8 +837,6 @@ export function startWall(
         });
       });
 
-      shown.sort((x_, y_) => x_.o.z - y_.o.z);
-
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE);
       u = use(P.glow);
@@ -871,7 +850,8 @@ export function startWall(
         gl.uniform4f(u.uQ, ...q);
         gl.uniform4f(u.uUv, ...uv);
         const big = clamp(q[2] / (W * 0.28));
-        const fade = o.kind === "plain" ? ease(o.open) : 1;
+        const fade =
+          o.kind === "plain" || o.kind === "service" ? ease(o.open) : 1;
         gl.uniform1f(u.uAl, fade * (0.14 + 0.18 * big + 0.16 * o.up.x));
         quad();
       });
@@ -902,7 +882,10 @@ export function startWall(
         gl.uniform4f(u.uQ, ...q);
         gl.uniform4f(u.uUv, ...uv);
         // A blank sheet until the picture is there and has opened on it.
-        if (!o.t || (o.kind === "plain" && o.open < 1)) {
+        if (
+          !o.t ||
+          ((o.kind === "plain" || o.kind === "service") && o.open < 1)
+        ) {
           gl.uniform1f(u.uPp, 1);
           gl.uniform4f(u.uCl, -1, -1, 2, 2);
           quad();
@@ -934,18 +917,11 @@ export function startWall(
           u = use(P.words);
         }
         if (!seen || !i.t) return;
-        let ink = 1;
-        if (i.service >= 0)
-          ink =
-            i.role === "name"
-              ? lerp(0.78, 1, lit[i.service])
-              : smooth(lit[i.service] * 2 - 1);
-        if (ink < 0.01) return;
         u = use(P.words);
         gl.uniform2f(u.uRs, W, H);
         gl.uniform1f(u.uPd, 0);
         bind(u, "t", i.t, 0);
-        gl.uniform1f(u.uAl, ink);
+        gl.uniform1f(u.uAl, 1);
         gl.uniform4f(
           u.uQ,
           r.left + r.width / 2,

@@ -8,12 +8,15 @@ import { day } from "./wall/days";
 import { reducedMotion, smooth, stage, tick, touch } from "./wall/stage";
 import s from "./Sunlight.module.css";
 
+/** Where the line waits, in %: through the middle of his face. */
+const REST = 66;
+
 /* The same clip twice, kept in step. The slider decides how much of the raw
    footage covers the finished version. */
 export function RawToFinal({ onWatch }: { onWatch: () => void }) {
   const box = useRef<HTMLDivElement>(null);
-  const [split, setSplit] = useState(50);
-  const at = useRef(50);
+  const [split, setSplit] = useState(REST);
+  const at = useRef(REST);
   const used = useRef(false);
   const move = (to: number) => {
     at.current = to;
@@ -50,14 +53,14 @@ export function RawToFinal({ onWatch }: { onWatch: () => void }) {
           return;
         used.current = true;
         let t = 0;
-        let last = 50;
+        let last = REST;
         stop = tick((_, dt) => {
-          t += dt / 2.4;
-          const now =
-            50 + 16 * Math.sin(6.2832 * smooth(t)) * (1 - 0.35 * smooth(t));
+          t += dt / 4;
+          // Far to the left and back: the words of the edit are there.
+          const now = REST - (REST - 8) * Math.sin(Math.PI * smooth(t));
           // Someone took hold of it.
           if (at.current !== last) return stop();
-          last = t < 1 ? now : 50;
+          last = t < 1 ? now : REST;
           move(last);
           if (t >= 1) stop();
         });
@@ -79,8 +82,8 @@ export function RawToFinal({ onWatch }: { onWatch: () => void }) {
         <div data-ink>
           <h2 id="raw-title">Raw to final</h2>
           <p>
-            Drag the glass. The plain footage is on the left, and my finished
-            opener for Vireon is on the right.
+            Drag the glass. The plain podcast is on the left, and my practice
+            edit of it is on the right.
           </p>
         </div>
         <button type="button" className={s.button} onClick={onWatch}>
@@ -95,14 +98,14 @@ export function RawToFinal({ onWatch }: { onWatch: () => void }) {
       >
         <Frame
           kind="final"
-          still={piece("vireon").src}
-          clip={piece("vireon").src}
+          still={piece("iman").src}
+          clip={piece("iman").src}
           sizes="(max-width: 760px) 100vw, 80vw"
         />
         <Frame
           kind="raw"
-          still="/gallery/vireon-raw"
-          clip="/gallery/vireon-raw"
+          still="/gallery/iman-raw"
+          clip="/gallery/iman-raw"
           sizes="(max-width: 760px) 100vw, 80vw"
         />
         <span className={s.side} data-side="raw">

@@ -10,7 +10,16 @@ import s from "./Sunlight.module.css";
 
 type Open = (film: Film) => void;
 
-function Tile({ piece, onOpen }: { piece: Piece; onOpen: Open }) {
+export function Tile({
+  piece,
+  service,
+  onOpen,
+}: {
+  piece: Piece;
+  /** Set when it lies under one of the services. */
+  service?: number;
+  onOpen: Open;
+}) {
   const button = useClip("hover");
   return (
     <li style={{ "--ratio": piece.ratio } as React.CSSProperties}>
@@ -24,7 +33,13 @@ function Tile({ piece, onOpen }: { piece: Piece; onOpen: Open }) {
         <Frame
           still={piece.src}
           clip={piece.clip ? piece.src : undefined}
-          sizes="(max-width: 760px) 80vw, 34vw"
+          kind={service === undefined ? "plain" : "service"}
+          service={service}
+          sizes={
+            piece.ratio < 1
+              ? "(max-width: 760px) 50vw, (max-width: 1000px) 25vw, 14vw"
+              : "(max-width: 760px) 80vw, 34vw"
+          }
         />
         <i className={s.play}>Play</i>
       </button>
